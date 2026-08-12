@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "brie-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-16",
+  "workers_dev": true,
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ALLOWED_ORIGINS": "https://brieai-frontend.pages.dev,https://brieai.app",
+    "BRIE_DEBUG_RESPONSES": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "BRIE_DB",
+      "database_name": "brie-ai-db",
+      "database_id": "362229ab-d73b-4ed2-a843-617983bb70ee",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "BRIE_MEMORY",
+      "id": "633b530aaee045439a0660cce1ec7e50"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1
+  },
+}

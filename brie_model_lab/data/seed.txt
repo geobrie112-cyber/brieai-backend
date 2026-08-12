@@ -1,0 +1,2917 @@
+<|thinking|>
+To sort a list in Python, use sorted() or .sort().
+<|code|>
+numbers = [3, 1, 4, 1, 5, 9, 2, 6]
+print(sorted(numbers))
+<|math|>
+The quadratic formula: x = (-b ± √(b²-4ac)) / 2a
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print(2+2)"}}
+
+<|thinking|>
+Here's the solution to your problem.
+<|code|>
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+print(factorial(5))
+<|math|>
+The area of a circle: A = πr²
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.py"}}
+
+<|thinking|>
+Let me explain this concept.
+<|code|>
+class Dog:
+    def __init__(self, name):
+        self.name = name
+    def bark(self):
+        return f"{self.name} says Woof!"
+<|math|>
+The Pythagorean theorem: a² + b² = c²
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "main.py"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+import json
+data = {"name": "BRIE", "version": "3.0"}
+print(json.dumps(data, indent=2))
+<|math|>
+The derivative of x² is 2x
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "."}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    return left + right
+<|math|>
+Euler's identity: e^(iπ) + 1 = 0
+<|tool|>
+{"name": "web_search", "arguments": {"query": "Python best practices"}}
+
+<|thinking|>
+Here's the solution.
+<|code|>
+squares = [x**2 for x in range(10)]
+print(squares)
+<|math|>
+The Fibonacci sequence: F(n) = F(n-1) + F(n-2)
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "output.txt", "content": "Hello"}}
+
+<|thinking|>
+Let me explain the approach.
+<|code|>
+person = {"name": "Alice", "age": 30}
+for key, value in person.items():
+    print(f"{key}: {value}")
+<|math|>
+Compound interest: A = P(1 + r/n)^(nt)
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print(sum(range(100)))"}}
+
+<|thinking|>
+Here's the solution.
+<|code|>
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+<|math|>
+The binomial theorem: (a+b)^n = Σ C(n,k) a^(n-k) b^k
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.dart"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+with open("file.txt", "w") as f:
+    f.write("Hello, World!")
+<|math|>
+The Law of Cosines: c² = a² + b² - 2ab·cos(C)
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "pubspec.yaml"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+import time
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"Time: {time.time() - start:.4f}s")
+        return result
+    return wrapper
+<|math|>
+The standard deviation: σ = √(Σ(x-μ)²/N)
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('Testing BRIE tools')"}}
+
+<|thinking|>
+Let me walk you through the implementation.
+<|code|>
+class Node:
+    def __init__(self, val):
+        self.val = val
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def append(self, val):
+        if not self.head:
+            self.head = Node(val)
+            return
+        curr = self.head
+        while curr.next:
+            curr = curr.next
+        curr.next = Node(val)
+
+    def to_list(self):
+        result = []
+        curr = self.head
+        while curr:
+            result.append(curr.val)
+            curr = curr.next
+        return result
+
+ll = LinkedList()
+for i in [1, 2, 3, 4, 5]:
+    ll.append(i)
+print(ll.to_list())
+<|math|>
+The integral of sin(x) is -cos(x) + C
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print([i**2 for i in range(1, 11)]")}}
+
+<|thinking|>
+Here's how to solve this problem.
+<|code|>
+def is_palindrome(s):
+    s = s.lower().replace(" ", "")
+    return s == s[::-1]
+
+tests = ["racecar", "hello", "A man a plan a canal Panama"]
+for t in tests:
+    print(f"'{t}': {is_palindrome(t)}")
+<|math|>
+The Pythagorean identity: sin²(x) + cos²(x) = 1
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.dart"}}
+
+<|thinking|>
+Let me explain the approach.
+<|code|>
+class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        self.items.append(item)
+
+    def pop(self):
+        if not self.is_empty():
+            return self.items.pop()
+        raise IndexError("pop from empty stack")
+
+    def peek(self):
+        if not self.is_empty():
+            return self.items[-1]
+        raise IndexError("peek from empty stack")
+
+    def is_empty(self):
+        return len(self.items) == 0
+
+    def size(self):
+        return len(self.items)
+
+s = Stack()
+s.push(1)
+s.push(2)
+s.push(3)
+print(f"Popped: {s.pop()}")
+print(f"Peek: {s.peek()}")
+print(f"Size: {s.size()}")
+<|math|>
+The Fundamental Theorem of Arithmetic: every integer > 1 is a unique product of primes
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "lib/main.dart"}}
+
+<|thinking|>
+Here's the solution.
+<|code|>
+class Queue:
+    def __init__(self):
+        self.items = []
+
+    def enqueue(self, item):
+        self.items.insert(0, item)
+
+    def dequeue(self):
+        if not self.is_empty():
+            return self.items.pop()
+        raise IndexError("dequeue from empty queue")
+
+    def is_empty(self):
+        return len(self.items) == 0
+
+    def size(self):
+        return len(self.items)
+
+q = Queue()
+q.enqueue("first")
+q.enqueue("second")
+q.enqueue("third")
+print(f"Dequeued: {q.dequeue()}")
+print(f"Size: {q.size()}")
+<|math|>
+The derivative of tan(x) is sec²(x)
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "lib/screens"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def quicksort(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quicksort(left) + middle + quicksort(right)
+
+print(quicksort([3, 6, 8, 10, 1, 2, 1]))
+<|math|>
+The chain rule: d/dx[f(g(x))] = f'(g(x)) * g'(x)
+<|tool|>
+{"name": "web_search", "arguments": {"query": "Python algorithms"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def fibonacci_generator(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+for num in fibonacci_generator(10):
+    print(num, end=" ")
+print()
+<|math|>
+The sum of an arithmetic series: S = n/2 * (a₁ + aₙ)
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print(list(fibonacci_generator(10)))"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def memoize(func):
+    cache = {}
+    def wrapper(*args):
+        if args not in cache:
+            cache[args] = func(*args)
+        return cache[args]
+    return wrapper
+
+@memoize
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n-1) + fib(n-2)
+
+print(fib(50))
+<|math|>
+Euler's formula: e^(ix) = cos(x) + i*sin(x)
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "output.py", "content": "print('Generated by BRIE')"}}
+
+<|thinking|>
+Here's how to implement this.
+<|code|>
+class BinarySearchTree:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+    def insert(self, val):
+        if val < self.value:
+            if self.left is None:
+                self.left = BinarySearchTree(val)
+            else:
+                self.left.insert(val)
+        else:
+            if self.right is None:
+                self.right = BinarySearchTree(val)
+            else:
+                self.right.insert(val)
+
+    def inorder(self):
+        result = []
+        if self.left:
+            result.extend(self.left.inorder())
+        result.append(self.value)
+        if self.right:
+            result.extend(self.right.inorder())
+        return result
+
+bst = BinarySearchTree(5)
+for val in [3, 7, 1, 4, 6, 8]:
+    bst.insert(val)
+print(bst.inorder())
+<|math|>
+The Law of Large Numbers: sample mean converges to expected value
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.py"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def decorat_with_args(repeat):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            for _ in range(repeat):
+                result = func(*args, **kwargs)
+            return result
+        return wrapper
+    return decorator
+
+@decorat_with_args(3)
+def say_hello(name):
+    print(f"Hello, {name}!")
+
+say_hello("World")
+<|math|>
+The Mean Value Theorem: f'(c) = (f(b) - f(a)) / (b - a)
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "config.yaml"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def hash_table():
+    size = 10
+    table = [[] for _ in range(size)]
+
+    def hash_func(key):
+        return hash(key) % size
+
+    def set(key, value):
+        idx = hash_func(key)
+        for i, (k, v) in enumerate(table[idx]):
+            if k == key:
+                table[idx][i] = (key, value)
+                return
+        table[idx].append((key, value))
+
+    def get(key):
+        idx = hash_func(key)
+        for k, v in table[idx]:
+            if k == key:
+                return v
+        raise KeyError(key)
+
+    set("name", "BRIE")
+    set("version", "3.0")
+    print(f"Name: {get('name')}")
+    print(f"Version: {get('version')}")
+
+hash_table()
+<|math|>
+The probability of A given B: P(A|B) = P(A∩B) / P(B)
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "brie_model_server"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def sieve_of_eratosthenes(limit):
+    primes = [True] * (limit + 1)
+    primes[0] = primes[1] = False
+    for i in range(2, int(limit**0.5) + 1):
+        if primes[i]:
+            for j in range(i*i, limit + 1, i):
+                primes[j] = False
+    return [i for i, is_prime in enumerate(primes) if is_prime]
+
+print(sieve_of_eratosthenes(50))
+<|math|>
+The integral of 1/(1+x²) is arctan(x) + C
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print(sieve_of_eratosthenes(50))"}}
+
+<|thinking|>
+Here's the solution.
+<|code|>
+class EventEmitter:
+    def __init__(self):
+        self.events = {}
+
+    def on(self, event, callback):
+        if event not in self.events:
+            self.events[event] = []
+        self.events[event].append(callback)
+
+    def emit(self, event, *args, **kwargs):
+        if event in self.events:
+            for callback in self.events[event]:
+                callback(*args, **kwargs)
+
+emitter = EventEmitter()
+emitter.on("data", lambda x: print(f"Received: {x}"))
+emitter.on("data", lambda x: print(f"Processing: {x}"))
+emitter.emit("data", "hello")
+<|math|>
+The derivative of ln(x) is 1/x
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "events.py", "content": "class EventEmitter: pass"}}
+
+<|thinking|>
+Let me explain the approach.
+<|code|>
+def lru_cache_example():
+    from collections import OrderedDict
+
+    class LRUCache:
+        def __init__(self, capacity):
+            self.cache = OrderedDict()
+            self.capacity = capacity
+
+        def get(self, key):
+            if key in self.cache:
+                self.cache.move_to_end(key)
+                return self.cache[key]
+            return -1
+
+        def put(self, key, value):
+            if key in self.cache:
+                self.cache.move_to_end(key)
+            self.cache[key] = value
+            if len(self.cache) > self.capacity:
+                self.cache.popitem(last=False)
+
+    cache = LRUCache(3)
+    cache.put("a", 1)
+    cache.put("b", 2)
+    cache.put("c", 3)
+    print(f"Get a: {cache.get('a')}")
+    cache.put("d", 4)
+    print(f"Get b: {cache.get('b')}")
+
+lru_cache_example()
+<|math|>
+The binomial distribution: P(X=k) = C(n,k) * p^k * (1-p)^(n-k)
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.dart"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def graph_bfs():
+    from collections import deque
+
+    graph = {
+        "A": ["B", "C"],
+        "B": ["A", "D", "E"],
+        "C": ["A", "F"],
+        "D": ["B"],
+        "E": ["B", "F"],
+        "F": ["C", "E"]
+    }
+
+    def bfs(start):
+        visited = set()
+        queue = deque([start])
+        visited.add(start)
+        order = []
+
+        while queue:
+            node = queue.popleft()
+            order.append(node)
+            for neighbor in graph[node]:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+        return order
+
+    print("BFS order:", bfs("A"))
+
+graph_bfs()
+<|math|>
+The Pythagorean triples: a² + b² = c² where a, b, c are integers
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "README.md"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def matrix_multiply():
+    def multiply(A, B):
+        rows_A, cols_A = len(A), len(A[0])
+        rows_B, cols_B = len(B), len(B[0])
+        if cols_A != rows_B:
+            raise ValueError("Incompatible dimensions")
+
+        result = [[0 for _ in range(cols_B)] for _ in range(rows_A)]
+        for i in range(rows_A):
+            for j in range(cols_B):
+                for k in range(cols_A):
+                    result[i][j] += A[i][k] * B[k][j]
+        return result
+
+    A = [[1, 2], [3, 4]]
+    B = [[5, 6], [7, 8]]
+    print("Result:", multiply(A, B))
+
+matrix_multiply()
+<|math|>
+The Cauchy-Schwarz inequality: |⟨u,v⟩| ≤ ‖u‖ * ‖v‖
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('Matrix multiply test passed')}"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def dp_fibonacci():
+    def fib(n):
+        if n <= 1:
+            return n
+        dp = [0] * (n + 1)
+        dp[1] = 1
+        for i in range(2, n + 1):
+            dp[i] = dp[i-1] + dp[i-2]
+        return dp[n]
+
+    for i in range(10):
+        print(f"fib({i}) = {fib(i)}")
+
+dp_fibonacci()
+<|math|>
+The Fibonacci closed form: F(n) = (φⁿ - ψⁿ) / √5 where φ = (1+√5)/2
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "brie_model_lab"}}
+
+<|thinking|>
+Here's the solution.
+<|code|>
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
+
+    def insert(self, word):
+        node = self.root
+        for char in word:
+            if char not in node.children:
+                node.children[char] = TrieNode()
+            node = node.children[char]
+        node.is_end = True
+
+    def search(self, word):
+        node = self.root
+        for char in word:
+            if char not in node.children:
+                return False
+            node = node.children[char]
+        return node.is_end
+
+trie = Trie()
+for word in ["apple", "app", "application", "bat", "ball"]:
+    trie.insert(word)
+
+print(f"Search 'apple': {trie.search('apple')}")
+print(f"Search 'app': {trie.search('app')}")
+print(f"Search 'ap': {trie.search('ap')}")
+<|math|>
+The inclusion-exclusion principle: |A∪B| = |A| + |B| - |A∩B|
+<|tool|>
+{"name": "web_search", "arguments": {"query": "data structures and algorithms"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def producer_consumer():
+    from collections import deque
+    import threading
+    import time
+
+    buffer = deque(maxsize=5)
+    lock = threading.Lock()
+
+    def producer():
+        for i in range(10):
+            with lock:
+                buffer.append(i)
+            print(f"Produced: {i}")
+            time.sleep(0.1)
+
+    def consumer():
+        for _ in range(10):
+            while True:
+                with lock:
+                    if buffer:
+                        item = buffer.popleft()
+                        print(f"Consumed: {item}")
+                        break
+            time.sleep(0.15)
+
+    t1 = threading.Thread(target=producer)
+    t2 = threading.Thread(target=consumer)
+    t1.start()
+    t2.start()
+    t1.join()
+    t2.join()
+
+producer_consumer()
+<|math|>
+The Master Theorem for divide-and-conquer recurrences
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "concurrent.py", "content": "import threading"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def topological_sort():
+    from collections import defaultdict, deque
+
+    graph = defaultdict(list)
+    in_degree = defaultdict(int)
+
+    edges = [("A", "B"), ("A", "C"), ("B", "D"), ("C", "D"), ("D", "E")]
+    for u, v in edges:
+        graph[u].append(v)
+        in_degree[v] += 1
+        in_degree.setdefault(u, 0)
+
+    queue = deque([n for n in in_degree if in_degree[n] == 0])
+    order = []
+
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for neighbor in graph[node]:
+            in_degree[neighbor] -= 1
+            if in_degree[neighbor] == 0:
+                queue.append(neighbor)
+
+    print("Topological order:", order)
+
+topological_sort()
+<|math|>
+The pigeonhole principle: if n items are put into m containers, at least one container has ⌈n/m⌉ items
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.py"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def sliding_window():
+    def max_subarray_sum(arr, k):
+        window_sum = sum(arr[:k])
+        max_sum = window_sum
+
+        for i in range(k, len(arr)):
+            window_sum += arr[i] - arr[i - k]
+            max_sum = max(max_sum, window_sum)
+
+        return max_sum
+
+    arr = [1, 4, 2, 10, 2, 3, 1, 0, 20]
+    k = 4
+    print(f"Max sum of {k} consecutive: {max_subarray_sum(arr, k)}")
+
+sliding_window()
+<|math|>
+The birthday paradox probability: P(at least 2 share) ≈ 1 - e^(-n²/2m)
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print(max_subarray_sum([1,4,2,10,2,3,1,0,20], 4))"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def interval_scheduling():
+    intervals = [(1,3), (2,4), (3,5), (0,6), (5,7), (8,9), (5,9)]
+    sorted_intervals = sorted(intervals, key=lambda x: x[1])
+
+    selected = [sorted_intervals[0]]
+    for interval in sorted_intervals[1:]:
+        if interval[0] >= selected[-1][1]:
+            selected.append(interval)
+
+    print(f"Selected intervals: {selected}")
+    print(f"Count: {len(selected)}")
+
+interval_scheduling()
+<|math|>
+The Catalan numbers: Cₙ = (2n)! / ((n+1)! * n!)
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "docker-compose.yml"}}
+
+<|thinking|>
+Here's the solution.
+<|code|>
+def dijkstra():
+    import heapq
+
+    graph = {
+        "A": [("B", 4), ("C", 2)],
+        "B": [("A", 4), ("C", 1), ("D", 5)],
+        "C": [("A", 2), ("B", 1), ("D", 8)],
+        "D": [("B", 5), ("C", 8)]
+    }
+
+    def shortest_paths(graph, start):
+        dist = {node: float('inf') for node in graph}
+        dist[start] = 0
+        pq = [(0, start)]
+
+        while pq:
+            curr_dist, node = heapq.heappop(pq)
+            if curr_dist > dist[node]:
+                continue
+            for neighbor, weight in graph[node]:
+                if dist[node] + weight < dist[neighbor]:
+                    dist[neighbor] = dist[node] + weight
+                    heapq.heappush(pq, (dist[neighbor], neighbor))
+        return dist
+
+    print(shortest_paths(graph, "A"))
+
+dijkstra()
+<|math|>
+The traveling salesman problem is NP-hard
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "brie_model_server"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def knapsack():
+    def dynamic_knapsack(weights, values, capacity):
+        n = len(weights)
+        dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+
+        for i in range(1, n + 1):
+            for w in range(capacity + 1):
+                dp[i][w] = dp[i-1][w]
+                if weights[i-1] <= w:
+                    dp[i][w] = max(dp[i][w], dp[i-1][w-weights[i-1]] + values[i-1])
+
+        return dp[n][capacity]
+
+    weights = [2, 3, 4, 5]
+    values = [3, 4, 5, 6]
+    capacity = 8
+    print(f"Max value: {dynamic_knapsack(weights, values, capacity)}")
+
+knapsack()
+<|math|>
+The P vs NP problem: one of the seven Millennium Prize Problems
+<|tool|>
+{"name": "web_search", "arguments": {"query": "dynamic programming"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def longest_common_subsequence():
+    def lcs(X, Y):
+        m, n = len(X), len(Y)
+        dp = [[0] * (n + 1) for _ in range(m + 1)]
+
+        for i in range(1, m + 1):
+            for j in range(1, n + 1):
+                if X[i-1] == Y[j-1]:
+                    dp[i][j] = dp[i-1][j-1] + 1
+                else:
+                    dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+
+        return dp[m][n]
+
+    X = "AGGTAB"
+    Y = "GXTXAYB"
+    print(f"LCS length: {lcs(X, Y)}")
+
+longest_common_subsequence()
+<|math|>
+The Hamming distance: number of positions where corresponding symbols differ
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "dp.py", "content": "def lcs(X, Y): pass"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def graph_dfs():
+    graph = {
+        "A": ["B", "C"],
+        "B": ["A", "D", "E"],
+        "C": ["A", "F"],
+        "D": ["B"],
+        "E": ["B", "F"],
+        "F": ["C", "E"]
+    }
+
+    def dfs(node, visited=None):
+        if visited is None:
+            visited = set()
+        visited.add(node)
+        print(node, end=" ")
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                dfs(neighbor, visited)
+
+    print("DFS order:")
+    dfs("A")
+    print()
+
+graph_dfs()
+<|math|>
+The four color theorem: every planar graph is 4-colorable
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.dart"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def backtracking_nqueens():
+    def solve_nqueens(n):
+        def is_safe(board, row, col):
+            for i in range(col):
+                if board[row][i] == 1:
+                    return False
+            for i, j in zip(range(row, -1, -1), range(col, -1, -1)):
+                if board[i][j] == 1:
+                    return False
+            for i, j in zip(range(row, n, 1), range(col, -1, -1)):
+                if board[i][j] == 1:
+                    return False
+            return True
+
+        def solve(board, col):
+            if col >= n:
+                return True
+            for i in range(n):
+                if is_safe(board, i, col):
+                    board[i][col] = 1
+                    if solve(board, col + 1):
+                        return True
+                    board[i][col] = 0
+            return False
+
+        board = [[0] * n for _ in range(n)]
+        if solve(board, 0):
+            for row in board:
+                print(" ".join("Q" if x else "." for x in row))
+            print()
+        return board
+
+    solve_nqueens(4)
+
+backtracking_nqueens()
+<|math|>
+Ramsey theory: in any coloring, large enough structures contain monochromatic substructures
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('N-Queens solved')}"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def graph coloring():
+    def greedy_coloring(graph):
+        result = [-1] * len(graph)
+        result[0] = 0
+
+        available = [True] * len(graph)
+
+        for u in range(1, len(graph)):
+            for i in graph[u]:
+                if result[i] != -1:
+                    available[result[i]] = False
+
+            color = next(c for c in range(len(graph)) if available[c])
+            result[u] = color
+
+            for i in graph[u]:
+                if result[i] != -1:
+                    available[result[i]] = True
+
+        return result
+
+    graph = {
+        0: [1, 2, 3],
+        1: [0, 2],
+        2: [0, 1, 3],
+        3: [0, 2]
+    }
+    colors = greedy_coloring(graph)
+    print("Vertex colors:", colors)
+
+graph coloring()
+<|math|>
+The handshake lemma: sum of degrees = 2 * |E|
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "pubspec.yaml"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def union_find():
+    class UnionFind:
+        def __init__(self, n):
+            self.parent = list(range(n))
+            self.rank = [0] * n
+
+        def find(self, x):
+            if self.parent[x] != x:
+                self.parent[x] = self.find(self.parent[x])
+            return self.parent[x]
+
+        def union(self, x, y):
+            px, py = self.find(x), self.find(y)
+            if px == py:
+                return False
+            if self.rank[px] < self.rank[py]:
+                px, py = py, px
+            self.parent[py] = px
+            if self.rank[px] == self.rank[py]:
+                self.rank[px] += 1
+            return True
+
+    uf = UnionFind(6)
+    edges = [(0,1), (1,2), (2,3), (4,5)]
+    for u, v in edges:
+        if uf.union(u, v):
+            print(f"Union({u}, {v}): merged")
+        else:
+            print(f"Union({u}, {v}): already connected")
+
+union_find()
+<|math|>
+A planar graph satisfies V - E + F = 2 (Euler's formula for polyhedra)
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "lib"}}
+
+<|thinking|>
+Here's the solution.
+<|code|>
+def bit_manipulation():
+    def count_set_bits(n):
+        count = 0
+        while n:
+            count += n & 1
+            n >>= 1
+        return count
+
+    def is_power_of_two(n):
+        return n > 0 and (n & (n - 1)) == 0
+
+    def swap_bits(x):
+        even_bits = x & 0xAAAAAAAA
+        odd_bits = x & 0x55555555
+        return (even_bits >> 1) | (odd_bits << 1)
+
+    print(f"Set bits in 15: {count_set_bits(15)}")
+    print(f"16 is power of 2: {is_power_of_two(16)}")
+    print(f"17 is power of 2: {is_power_of_two(17)}")
+
+bit_manipulation()
+<|math|>
+Fermat's Little Theorem: a^(p-1) ≡ 1 (mod p)
+<|tool|>
+{"name": "web_search", "arguments": {"query": "bit manipulation techniques"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def string_algorithms():
+    def kmp_search(text, pattern):
+        def build_lps(pattern):
+            lps = [0] * len(pattern)
+            length = 0
+            i = 1
+            while i < len(pattern):
+                if pattern[i] == pattern[length]:
+                    length += 1
+                    lps[i] = length
+                    i += 1
+                else:
+                    if length:
+                        length = lps[length - 1]
+                    else:
+                        lps[i] = 0
+                        i += 1
+            return lps
+
+        lps = build_lps(pattern)
+        i = j = 0
+        while i < len(text):
+            if text[i] == pattern[j]:
+                i += 1
+                j += 1
+            if j == len(pattern):
+                print(f"Pattern found at index {i - j}")
+                j = lps[j - 1]
+            elif i < len(pattern) and text[i] != pattern[j]:
+                if j:
+                    j = lps[j - 1]
+                else:
+                    i += 1
+
+    text = "ABABDABACDABABCABAB"
+    pattern = "ABABCABAB"
+    kmp_search(text, pattern)
+
+string_algorithms()
+<|math|>
+The Rabin-Karp algorithm uses rolling hash for string matching
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('KMP search complete')}"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def segment_tree():
+    class SegmentTree:
+        def __init__(self, data):
+            self.n = len(data)
+            self.tree = [0] * (4 * self.n)
+            self.build(data, 1, 0, self.n - 1)
+
+        def build(self, data, node, start, end):
+            if start == end:
+                self.tree[node] = data[start]
+            else:
+                mid = (start + end) // 2
+                self.build(data, 2 * node, start, mid)
+                self.build(data, 2 * node + 1, mid + 1, end)
+                self.tree[node] = self.tree[2 * node] + self.tree[2 * node + 1]
+
+        def update(self, node, start, end, idx, val):
+            if start == end:
+                self.tree[node] = val
+            else:
+                mid = (start + end) // 2
+                if idx <= mid:
+                    self.update(2 * node, start, mid, idx, val)
+                else:
+                    self.update(2 * node + 1, mid + 1, end, idx, val)
+                self.tree[node] = self.tree[2 * node] + self.tree[2 * node + 1]
+
+        def query(self, node, start, end, l, r):
+            if r < start or end < l:
+                return 0
+            if l <= start and end <= r:
+                return self.tree[node]
+            mid = (start + end) // 2
+            return self.query(2 * node, start, mid, l, r) + self.query(2 * node + 1, mid + 1, end, l, r)
+
+    data = [1, 3, 5, 7, 9, 11]
+    st = SegmentTree(data)
+    print(f"Sum of [1,3]: {st.query(1, 0, 5, 1, 3)}")
+    st.update(1, 0, 5, 2, 10)
+    print(f"After update, sum of [1,3]: {st.query(1, 0, 5, 1, 3)}")
+
+segment_tree()
+<|math|>
+The Fenwick tree supports prefix sum queries in O(log n)
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.py"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def heap_sort():
+    def heapify(arr, n, i):
+        largest = i
+        l = 2 * i + 1
+        r = 2 * i + 2
+
+        if l < n and arr[l] > arr[largest]:
+            largest = l
+        if r < n and arr[r] > arr[largest]:
+            largest = r
+
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+
+    def heap_sort(arr):
+        n = len(arr)
+        for i in range(n // 2 - 1, -1, -1):
+            heapify(arr, n, i)
+        for i in range(n - 1, 0, -1):
+            arr[0], arr[i] = arr[i], arr[0]
+            heapify(arr, i, 0)
+        return arr
+
+    arr = [12, 11, 13, 5, 6, 7]
+    print(f"Sorted: {heap_sort(arr)}")
+
+heap_sort()
+<|math|>
+Stirling's approximation: n! ≈ √(2πn) * (n/e)ⁿ
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "sort.py", "content": "def heap_sort(arr): pass"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def red_black_tree():
+    class Node:
+        def __init__(self, key, color="RED"):
+            self.key = key
+            self.color = color
+            self.left = None
+            self.right = None
+            self.parent = None
+
+    class RedBlackTree:
+        def __init__(self):
+            self.NIL = Node(0, "BLACK")
+            self.root = self.NIL
+
+        def left_rotate(self, x):
+            y = x.right
+            x.right = y.left
+            if y.left != self.NIL:
+                y.left.parent = x
+            y.parent = x.parent
+            if x.parent is None:
+                self.root = y
+            elif x == x.parent.left:
+                x.parent.left = y
+            else:
+                x.parent.right = y
+            y.left = x
+            x.parent = y
+
+        def insert(self, key):
+            node = Node(key)
+            node.left = self.NIL
+            node.right = self.NIL
+
+            y = None
+            x = self.root
+
+            while x != self.NIL:
+                y = x
+                if node.key < x.key:
+                    x = x.left
+                else:
+                    x = x.right
+
+            node.parent = y
+            if y is None:
+                self.root = node
+            elif node.key < y.key:
+                y.left = node
+            else:
+                y.right = node
+
+    rbt = RedBlackTree()
+    for key in [7, 3, 10, 1, 5, 8, 12]:
+        rbt.insert(key)
+    print("Red-Black Tree built with 7 nodes")
+
+red_black_tree()
+<|math|>
+The Master Theorem: T(n) = aT(n/b) + O(nᵈ) has solution based on d vs log_b(a)
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "lib/screens/chat_screen.dart"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def approximate_algorithms():
+    import random
+
+    def approx_vertex_cover(graph):
+        cover = set()
+        edges = set()
+        for u in graph:
+            for v in graph[u]:
+                edges.add((min(u,v), max(u,v)))
+
+        while edges:
+            u, v = random.choice(list(edges))
+            cover.add(u)
+            cover.add(v)
+            edges = {(a,b) for a,b in edges if a != u and a != v and b != u and b != v}
+
+        return cover
+
+    graph = {
+        0: [1, 2],
+        1: [0, 3],
+        2: [0, 3, 4],
+        3: [1, 2, 5],
+        4: [2, 5],
+        5: [3, 4]
+    }
+    cover = approx_vertex_cover(graph)
+    print(f"Approximate vertex cover: {cover}")
+
+approximate_algorithms()
+<|math|>
+The approximation ratio of the vertex cover algorithm is 2
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "brie_model_lab"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def persistent_data_structure():
+    class PersistentArray:
+        def __init__(self, data):
+            self.versions = [data[:]]
+
+        def update(self, version, idx, val):
+            new_data = self.versions[version][:]
+            new_data[idx] = val
+            self.versions.append(new_data)
+            return len(self.versions) - 1
+
+        def get(self, version, idx):
+            return self.versions[version][idx]
+
+    pa = PersistentArray([1, 2, 3, 4, 5])
+    v1 = pa.update(0, 2, 10)
+    v2 = pa.update(1, 0, 99)
+
+    print(f"v0[2] = {pa.get(0, 2)}")
+    print(f"v1[2] = {pa.get(1, 2)}")
+    print(f"v2[0] = {pa.get(2, 0)}")
+
+persistent_data_structure()
+<|math|>
+Persistent data structures preserve previous versions after modification
+<|tool|>
+{"name": "web_search", "arguments": {"query": "persistent data structures"}}
+
+<|thinking|>
+Here's the solution.
+<|code|>
+def suffix_array():
+    def build_suffix_array(text):
+        suffixes = [(text[i:], i) for i in range(len(text))]
+        suffixes.sort()
+        return [idx for _, idx in suffixes]
+
+    text = "banana"
+    sa = build_suffix_array(text)
+    print(f"Suffix array of '{text}': {sa}")
+    print("Suffixes in order:")
+    for idx in sa:
+        print(f"  {idx}: {text[idx:]}")
+
+suffix_array()
+<|math|>
+Suffix arrays support pattern matching in O(m log n) time
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print(build_suffix_array('banana'))"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def bloom_filter():
+    import hashlib
+
+    class BloomFilter:
+        def __init__(self, size, hash_count):
+            self.size = size
+            self.hash_count = hash_count
+            self.bit_array = [0] * size
+
+        def _hashes(self, item):
+            results = []
+            for i in range(self.hash_count):
+                h = hashlib.sha256(f"{item}{i}".encode()).hexdigest()
+                results.append(int(h, 16) % self.size)
+            return results
+
+        def add(self, item):
+            for pos in self._hashes(item):
+                self.bit_array[pos] = 1
+
+        def __contains__(self, item):
+            return all(self.bit_array[p] for p in self._hashes(item))
+
+    bf = BloomFilter(100, 3)
+    bf.add("apple")
+    bf.add("banana")
+
+    print(f"'apple' in filter: {'apple' in bf}")
+    print(f"'cherry' in filter: {'cherry' in bf}")
+
+bloom_filter()
+<|math|>
+Bloom filters have zero false negatives but possible false positives
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "bloom.py", "content": "class BloomFilter: pass"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def a_star_search():
+    import heapq
+
+    def a_star(graph, start, goal, heuristic):
+        open_set = [(0, start)]
+        came_from = {}
+        g_score = {node: float('inf') for node in graph}
+        g_score[start] = 0
+
+        while open_set:
+            _, current = heapq.heappop(open_set)
+
+            if current == goal:
+                path = []
+                while current in came_from:
+                    path.append(current)
+                    current = came_from[current]
+                path.append(start)
+                return path[::-1]
+
+            for neighbor, cost in graph[current]:
+                tentative_g = g_score[current] + cost
+                if tentative_g < g_score[neighbor]:
+                    came_from[neighbor] = current
+                    g_score[neighbor] = tentative_g
+                    f_score = tentative_g + heuristic(neighbor, goal)
+                    heapq.heappush(open_set, (f_score, neighbor))
+
+        return None
+
+    graph = {
+        "A": [("B", 1), ("C", 3)],
+        "B": [("A", 1), ("D", 1), ("E", 5)],
+        "C": [("A", 3), ("D", 2)],
+        "D": [("B", 1), ("C", 2), ("E", 1)],
+        "E": [("B", 5), ("D", 1)]
+    }
+
+    def h(n, goal):
+        distances = {"A": 4, "B": 2, "C": 3, "D": 1, "E": 0}
+        return distances.get(n, 0)
+
+    path = a_star(graph, "A", "E", h)
+    print(f"A* path: {' -> '.join(path)}")
+
+a_star_search()
+<|math|>
+Heuristic admissibility guarantees A* finds the optimal path
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.dart"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def concurrent_programming():
+    import asyncio
+
+    async def fetch(url, delay):
+        print(f"Fetching {url}...")
+        await asyncio.sleep(delay)
+        return f"Data from {url}"
+
+    async def main():
+        tasks = [
+            fetch("api.example.com/users", 2),
+            fetch("api.example.com/posts", 1),
+            fetch("api.example.com/comments", 3),
+        ]
+        results = await asyncio.gather(*tasks)
+        for r in results:
+            print(r)
+
+    asyncio.run(main())
+
+concurrent_programming()
+<|math|>
+CSP (Communicating Sequential Processes) models concurrent computation
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('Async test complete')}"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def interval_tree():
+    class IntervalNode:
+        def __init__(self, interval):
+            self.interval = interval
+            self.max_end = interval[1]
+            self.left = None
+            self.right = None
+
+    class IntervalTree:
+        def __init__(self):
+            self.root = None
+
+        def insert(self, interval):
+            def _insert(node, interval):
+                if not node:
+                    return IntervalNode(interval)
+                if interval[0] < node.interval[0]:
+                    node.left = _insert(node.left, interval)
+                else:
+                    node.right = _insert(node.right, interval)
+                node.max_end = max(node.max_end, interval[1])
+                return node
+
+            self.root = _insert(self.root, interval)
+
+        def search(self, interval):
+            results = []
+            def _search(node, interval):
+                if not node:
+                    return
+                if interval[0] <= node.max_end:
+                    if (interval[1] >= node.interval[0] and
+                        interval[0] <= node.interval[1]):
+                        results.append(node.interval)
+                    if node.left and node.left.max_end >= interval[0]:
+                        _search(node.left, interval)
+                    _search(node.right, interval)
+
+            _search(self.root, interval)
+            return results
+
+    tree = IntervalTree()
+    intervals = [(15, 20), (10, 30), (17, 19), (5, 20), (12, 15), (30, 40)]
+    for iv in intervals:
+        tree.insert(iv)
+
+    query = (14, 16)
+    found = tree.search(query)
+    print(f"Overlapping with {query}: {found}")
+
+interval_tree()
+<|math|>
+Interval trees support range queries in O(log n + k) time
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "brie_model_server"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def treap():
+    import random
+
+    class TreapNode:
+        def __init__(self, key):
+            self.key = key
+            self.priority = random.random()
+            self.left = None
+            self.right = None
+
+    def right_rotate(y):
+        x = y.left
+        y.left = x.right
+        x.right = y
+        return x
+
+    def left_rotate(x):
+        y = x.right
+        x.right = y.left
+        y.left = x
+        return y
+
+    def insert(root, key):
+        if not root:
+            return TreapNode(key)
+        if key < root.key:
+            root.left = insert(root.left, key)
+            if root.left.priority > root.priority:
+                root = right_rotate(root)
+        else:
+            root.right = insert(root.right, key)
+            if root.right.priority > root.priority:
+                root = left_rotate(root)
+        return root
+
+    def inorder(root):
+        if root:
+            inorder(root.left)
+            print(root.key, end=" ")
+            inorder(root.right)
+
+    root = None
+    for key in [5, 3, 7, 1, 4, 6, 8]:
+        root = insert(root, key)
+
+    print("Treap inorder:")
+    inorder(root)
+    print()
+
+treap()
+<|math|>
+A treap maintains heap property on priorities and BST property on keys
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "README.md"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def suffix_tree():
+    class SuffixTreeNode:
+        def __init__(self):
+            self.children = {}
+            self.start = -1
+            self.end = -1
+
+    class SuffixTree:
+        def __init__(self, text):
+            self.text = text
+            self.root = SuffixTreeNode()
+            self.build()
+
+        def build(self):
+            for i in range(len(self.text)):
+                self.insert_suffix(self.text[i:], i)
+
+        def insert_suffix(self, suffix, index):
+            node = self.root
+            for char in suffix:
+                if char not in node.children:
+                    node.children[char] = SuffixTreeNode()
+                node = node.children[char]
+            node.start = index
+            node.end = index + len(suffix) - 1
+
+    st = SuffixTree("banana")
+    print("Suffix tree built for 'banana'")
+
+suffix_tree()
+<|math|>
+Suffix trees support longest common substring in O(n) time
+<|tool|>
+{"name": "web_search", "arguments": {"query": "advanced data structures"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def van_emde_boas():
+    class VEBTree:
+        def __init__(self, u):
+            self.u = u
+            self.min = None
+            self.max = None
+            if u > 2:
+                self.summary = VEBTree(int(u**0.5))
+                self.cluster = [VEBTree(int(u**0.5)) for _ in range(int(u**0.5))]
+
+        def high(self, x):
+            return x // int(self.u**0.5)
+
+        def low(self, x):
+            return x % int(self.u**0.5)
+
+        def insert(self, x):
+            if self.min is None:
+                self.min = self.max = x
+                return
+            if x < self.min:
+                self.min, x = x, self.min
+            if self.u > 2:
+                h, l = self.high(x), self.low(x)
+                if self.cluster[h].min is None:
+                    self.summary.insert(h)
+                    self.cluster[h].min = self.cluster[h].max = l
+                else:
+                    self.cluster[h].insert(l)
+            if x > self.max:
+                self.max = x
+
+        def successor(self, x):
+            if self.u <= 2:
+                if x == 0 and self.max == 1:
+                    return 1
+                return None
+            h, l = self.high(x), self.low(x)
+            if self.cluster[h].min is not None and l < self.cluster[h].max:
+                low_succ = self.cluster[h].successor(l)
+                if low_succ is not None:
+                    return h * int(self.u**0.5) + low_succ
+            cl = self.summary.successor(h)
+            if cl is None:
+                return None
+            return cl * int(self.u**0.5) + self.cluster[cl].min
+
+    veb = VEBTree(16)
+    for x in [2, 7, 8, 14]:
+        veb.insert(x)
+    print(f"Successor of 7: {veb.successor(7)}")
+    print(f"Successor of 8: {veb.successor(8)}")
+
+van_emde_boas()
+<|math|>
+Van Emde Boas tree supports successor in O(log log u) time
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('VEB tree test passed')}"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def rope_data_structure():
+    class RopeNode:
+        def __init__(self, text=""):
+            self.text = text
+            self.weight = len(text)
+            self.left = None
+            self.right = None
+
+        def total_weight(self):
+            if not self:
+                return 0
+            w = len(self.text)
+            if self.left:
+                w += self.left.total_weight()
+            if self.right:
+                w += self.right.total_weight()
+            return w
+
+    def concat(a, b):
+        parent = RopeNode()
+        parent.left = a
+        parent.right = b
+        parent.weight = a.total_weight()
+        return parent
+
+    r1 = RopeNode("Hello")
+    r2 = RopeNode(" World")
+    root = concat(r1, r2)
+    print(f"Rope total weight: {root.total_weight()}")
+
+rope_data_structure()
+<|math|>
+Ropes support efficient concatenation and substring operations
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "rope.py", "content": "class RopeNode: pass"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def skip_list():
+    import random
+
+    class SkipNode:
+        def __init__(self, key, level):
+            self.key = key
+            self.forward = [None] * (level + 1)
+
+    class SkipList:
+        def __init__(self, max_level):
+            self.MAX_LEVEL = max_level
+            self.header = SkipNode(-1, max_level)
+            self.level = 0
+
+        def random_level(self):
+            lvl = 0
+            while random.random() < 0.5 and lvl < self.MAX_LEVEL:
+                lvl += 1
+            return lvl
+
+        def insert(self, key):
+            update = [None] * (self.MAX_LEVEL + 1)
+            current = self.header
+
+            for i in range(self.level, -1, -1):
+                while (current.forward[i] and
+                       current.forward[i].key < key):
+                    current = current.forward[i]
+                update[i] = current
+
+            lvl = self.random_level()
+            if lvl > self.level:
+                for i in range(self.level + 1, lvl + 1):
+                    update[i] = self.header
+                self.level = lvl
+
+            new_node = SkipNode(key, lvl)
+            for i in range(lvl + 1):
+                new_node.forward[i] = update[i].forward[i]
+                update[i].forward[i] = new_node
+
+        def display(self):
+            for i in range(self.level + 1):
+                node = self.header.forward[i]
+                print(f"Level {i}: ", end="")
+                while node:
+                    print(f"{node.key}", end=" -> ")
+                    node = node.forward[i]
+                print("None")
+
+    sl = SkipList(3)
+    for key in [3, 6, 7, 9, 12, 19, 17, 26, 21, 25]:
+        sl.insert(key)
+    sl.display()
+
+skip_list()
+<|math|>
+Skip lists provide O(log n) average search time
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.py"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def b_tree():
+    class BTreeNode:
+        def __init__(self, t, leaf=False):
+            self.t = t
+            self.keys = []
+            self.children = []
+            self.leaf = leaf
+
+    class BTree:
+        def __init__(self, t):
+            self.root = BTreeNode(t, True)
+            self.t = t
+
+        def search(self, node, key):
+            i = 0
+            while i < len(node.keys) and key > node.keys[i]:
+                i += 1
+            if i < len(node.keys) and key == node.keys[i]:
+                return (node, i)
+            if node.leaf:
+                return None
+            return self.search(node.children[i], key)
+
+        def insert(self, key):
+            root = self.root
+            if len(root.keys) == 2 * self.t - 1:
+                new_root = BTreeNode(self.t)
+                new_root.children.append(self.root)
+                self._split_child(new_root, 0)
+                self.root = new_root
+            self._insert_non_full(self.root, key)
+
+        def _insert_non_full(self, node, key):
+            i = len(node.keys) - 1
+            if node.leaf:
+                node.keys.append(0)
+                while i >= 0 and key < node.keys[i]:
+                    node.keys[i + 1] = node.keys[i]
+                    i -= 1
+                node.keys[i + 1] = key
+            else:
+                while i >= 0 and key < node.keys[i]:
+                    i -= 1
+                i += 1
+                if len(node.children[i].keys) == 2 * self.t - 1:
+                    self._split_child(node, i)
+                    if key > node.keys[i]:
+                        i += 1
+                self._insert_non_full(node.children[i], key)
+
+        def _split_child(self, parent, i):
+            t = self.t
+            y = parent.children[i]
+            z = BTreeNode(y.t, y.leaf)
+            parent.children.insert(i + 1, z)
+            parent.keys.insert(i, y.keys[t - 1])
+            z.keys = y.keys[t:]
+            y.keys = y.keys[:t - 1]
+            if not y.leaf:
+                z.children = y.children[t:]
+                y.children = y.children[:t]
+
+    bt = BTree(3)
+    for key in [10, 20, 5, 6, 12, 30, 7, 17]:
+        bt.insert(key)
+    result = bt.search(bt.root, 12)
+    print(f"Found 12: {result is not None}")
+
+b_tree()
+<|math|>
+B-trees are self-balancing trees optimized for disk storage
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "pubspec.yaml"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def deterministic_concurrent():
+    import asyncio
+
+    async def producer(queue):
+        for i in range(5):
+            await asyncio.sleep(0.1)
+            await queue.put(f"item_{i}")
+            print(f"Produced: item_{i}")
+        await queue.put(None)
+
+    async def consumer(queue):
+        while True:
+            item = await queue.get()
+            if item is None:
+                break
+            await asyncio.sleep(0.2)
+            print(f"Consumed: {item}")
+            queue.task_done()
+
+    async def main():
+        queue = asyncio.Queue(maxsize=3)
+        await asyncio.gather(producer(queue), consumer(queue))
+
+    asyncio.run(main())
+
+deterministic_concurrent()
+<|math|>
+Actor model: each actor communicates via message passing
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "brie_model_lab/src"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def persistent_vector():
+    import copy
+
+    class PersistentVector:
+        BRANCHING = 32
+
+        def __init__(self, data=None):
+            self.data = data if data else []
+
+        def conj(self, val):
+            new_data = self.data + [val]
+            return PersistentVector(new_data)
+
+        def get(self, idx):
+            return self.data[idx]
+
+        def assoc(self, idx, val):
+            new_data = self.data[:]
+            new_data[idx] = val
+            return PersistentVector(new_data)
+
+        def __len__(self):
+            return len(self.data)
+
+        def __repr__(self):
+            return f"PersistentVector({self.data})"
+
+    v1 = PersistentVector([1, 2, 3])
+    v2 = v1.conj(4)
+    v3 = v2.assoc(1, 99)
+
+    print(f"v1: {v1}")
+    print(f"v2: {v2}")
+    print(f"v3: {v3}")
+
+persistent_vector()
+<|math|>
+Persistent vectors use structural sharing for O(log₃₂ n) operations
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('Persistent vector test complete')}"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def functional_queue():
+    class FunctionalQueue:
+        def __init__(self, incoming=None, outgoing=None):
+            self.incoming = incoming or []
+            self.outgoing = outgoing or []
+
+        def enqueue(self, item):
+            return FunctionalQueue(self.incoming + [item], self.outgoing)
+
+        def dequeue(self):
+            if not self.outgoing:
+                if not self.incoming:
+                    raise IndexError("dequeue from empty queue")
+                return FunctionalQueue([], self.incoming[::-1][1:]), self.incoming[0]
+            return FunctionalQueue(self.incoming, self.outgoing[1:]), self.outgoing[0]
+
+        def is_empty(self):
+            return not self.incoming and not self.outgoing
+
+        def __repr__(self):
+            return f"Queue({self.outgoing[::-1] + self.incoming})"
+
+    q = FunctionalQueue()
+    q = q.enqueue("a").enqueue("b").enqueue("c")
+    q, item = q.dequeue()
+    print(f"Dequeued: {item}")
+    print(f"Remaining: {q}")
+
+functional_queue()
+<|math|>
+Purely functional data structures enable safe concurrency
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "functional.py", "content": "class FunctionalQueue: pass"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def probabilistic_data_structures():
+    import hashlib
+    import math
+
+    class CountMinSketch:
+        def __init__(self, width, depth):
+            self.width = width
+            self.depth = depth
+            self.table = [[0] * width for _ in range(depth)]
+
+        def _hash(self, item, seed):
+            h = hashlib.sha256(f"{item}{seed}".encode()).hexdigest()
+            return int(h, 16) % self.width
+
+        def update(self, item, count=1):
+            for i in range(self.depth):
+                pos = self._hash(item, i)
+                self.table[i][pos] += count
+
+        def query(self, item):
+            return min(self.table[i][self._hash(item, i)] for i in range(self.depth))
+
+    cms = CountMinSketch(100, 5)
+    for word in ["hello", "world", "hello", "python", "hello"]:
+        cms.update(word)
+
+    print(f"'hello' count: {cms.query('hello')}")
+    print(f"'world' count: {cms.query('world')}")
+    print(f"'python' count: {cms.query('python')}")
+
+probabilistic_data_structures()
+<|math|>
+Count-Min Sketch provides frequency estimation with false positives only
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.dart"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def hyperloglog():
+    import hashlib
+
+    class HyperLogLog:
+        def __init__(self, precision=10):
+            self.p = precision
+            self.m = 1 << precision
+            self.registers = [0] * self.m
+
+        def _hash(self, item):
+            h = hashlib.sha1(item.encode()).hexdigest()
+            return int(h, 16)
+
+        def add(self, item):
+            h = self._hash(item)
+            idx = h & (self.m - 1)
+            remaining = h >> self.p
+            self.registers[idx] = max(self.registers[idx], self._leading_zeros(remaining) + 1)
+
+        def _leading_zeros(self, x):
+            if x == 0:
+                return 64 - self.p
+            count = 0
+            for i in range(63, self.p - 1, -1):
+                if x & (1 << i):
+                    break
+                count += 1
+            return count
+
+        def count(self):
+            alpha = 0.7213 / (1 + 1.079 / self.m)
+            raw = alpha * self.m ** 2 / sum(2 ** -r for r in self.registers)
+            if raw <= 2.5 * self.m:
+                zeros = self.registers.count(0)
+                if zeros > 0:
+                    return self.m * math.log(self.m / zeros)
+            return raw
+
+    hll = HyperLogLog(10)
+    for i in range(10000):
+        hll.add(f"element_{i}")
+    print(f"Estimated unique: {hll.count():.0f}")
+
+hyperloglog()
+<|math|>
+HyperLogLog estimates cardinality with O(1) space and ~1.04/√m standard error
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "lib/services"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def cuckoo_filter():
+    import hashlib
+
+    class CuckooFilter:
+        def __init__(self, capacity, fingerprint_size=32):
+            self.capacity = capacity
+            self.fingerprint_size = fingerprint_size
+            self.buckets = [[] for _ in range(capacity)]
+
+        def _hash(self, item):
+            h = hashlib.sha256(item.encode()).hexdigest()
+            return int(h, 16)
+
+        def _fingerprint(self, item):
+            return self._hash(item) & ((1 << self.fingerprint_size) - 1)
+
+        def _bucket_index(self, item):
+            return self._hash(item) % self.capacity
+
+        def _alt_index(self, fingerprint, index):
+            return (index ^ (fingerprint * 0x5bd1e995)) % self.capacity
+
+        def add(self, item):
+            fp = self._fingerprint(item)
+            idx1 = self._bucket_index(item)
+            idx2 = self._alt_index(fp, idx1)
+
+            if len(self.buckets[idx1]) < 4:
+                self.buckets[idx1].append(fp)
+            elif len(self.buckets[idx2]) < 4:
+                self.buckets[idx2].append(fp)
+            else:
+                for _ in range(50):
+                    idx = idx1 if len(self.buckets[idx1]) < len(self.buckets[idx2]) else idx2
+                    evicted = self.buckets[idx].pop(0)
+                    self.buckets[idx].append(fp)
+                    fp = evicted
+                    idx1, idx2 = idx, self._alt_index(evicted, idx)
+
+        def __contains__(self, item):
+            fp = self._fingerprint(item)
+            idx1 = self._bucket_index(item)
+            idx2 = self._alt_index(fp, idx1)
+            return fp in self.buckets[idx1] or fp in self.buckets[idx2]
+
+    cf = CuckooFilter(100)
+    for item in ["apple", "banana", "cherry"]:
+        cf.add(item)
+    print(f"'apple' in filter: {'apple' in cf}")
+    print(f"'grape' in filter: {'grape' in cf}")
+
+cuckoo_filter()
+<|math|>
+Cuckoo filters support deletion unlike Bloom filters
+<|tool|>
+{"name": "web_search", "arguments": {"query": "probabilistic data structures"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def zipper_comprehension():
+    names = ["Alice", "Bob", "Charlie"]
+    ages = [25, 30, 35]
+    cities = ["NYC", "LA", "Chicago"]
+
+    people = [
+        {"name": n, "age": a, "city": c}
+        for n, a, c in zip(names, ages, cities)
+    ]
+    for p in people:
+        print(f"{p['name']}, {p['age']}, {p['city']}")
+
+    filtered = [p for p in people if p["age"] > 27]
+    print(f"Over 27: {[p['name'] for p in filtered]}")
+
+zipper_comprehension()
+<|math|>
+The zip function combines iterables into tuples
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print(list(zip(names, ages)))"}}
+
+<|thinking|>
+Here's the solution.
+<|code|>
+def decorator_patterns():
+    import functools
+    import time
+
+    def retry(max_attempts=3, delay=1):
+        def decorator(func):
+            @functools.wraps(func)
+            def wrapper(*args, **kwargs):
+                for attempt in range(max_attempts):
+                    try:
+                        return func(*args, **kwargs)
+                    except Exception as e:
+                        if attempt == max_attempts - 1:
+                            raise
+                        print(f"Attempt {attempt + 1} failed: {e}")
+                        time.sleep(delay)
+            return wrapper
+        return decorator
+
+    @retry(max_attempts=3, delay=0.1)
+    def unstable_function():
+        import random
+        if random.random() < 0.7:
+            raise ValueError("Random failure")
+        return "Success!"
+
+    try:
+        result = unstable_function()
+        print(f"Result: {result}")
+    except ValueError as e:
+        print(f"Final failure: {e}")
+
+decorator_patterns()
+<|math|>
+Decorator composition: @decorator1 @decorator2 applies inner first
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "decorators.py", "content": "def retry(max_attempts=3): pass"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def metaclass_example():
+    class SingletonMeta(type):
+        _instances = {}
+
+        def __call__(cls, *args, **kwargs):
+            if cls not in cls._instances:
+                cls._instances[cls] = super().__call__(*args, **kwargs)
+            return cls._instances[cls]
+
+    class Database(metaclass=SingletonMeta):
+        def __init__(self):
+            self.connection = "Connected"
+
+    db1 = Database()
+    db2 = Database()
+    print(f"Same instance: {db1 is db2}")
+
+metaclass_example()
+<|math|>
+Metaclasses are classes whose instances are classes
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.py"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def context_manager_patterns():
+    from contextlib import contextmanager
+    import time
+
+    @contextmanager
+    def timer(label="Block"):
+        start = time.perf_counter()
+        try:
+            yield
+        finally:
+            elapsed = time.perf_counter() - start
+            print(f"{label}: {elapsed:.4f}s")
+
+    with timer("List comprehension"):
+        [x**2 for x in range(100000)]
+
+    with timer("Generator expression"):
+        sum(x**2 for x in range(100000))
+
+context_manager_patterns()
+<|math|>
+Context managers ensure proper resource acquisition and release
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "lib/main.dart"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def generator_patterns():
+    def fibonacci():
+        a, b = 0, 1
+        while True:
+            yield a
+            a, b = b, a + b
+
+    def take(n, iterable):
+        for i, item in enumerate(iterable):
+            if i >= n:
+                break
+            yield item
+
+    def pipeline_demo():
+        fibs = fibonacci()
+        first_10 = list(take(10, fibs))
+        squared = (x**2 for x in first_10)
+        total = sum(squared)
+        return first_10, total
+
+    nums, total = pipeline_demo()
+    print(f"First 10 Fibonacci: {nums}")
+    print(f"Sum of squares: {total}")
+
+generator_patterns()
+<|math|>
+Generators enable lazy evaluation and memory-efficient pipelines
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "."}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def type_hints_advanced():
+    from typing import TypeVar, Generic, Protocol, runtime_checkable
+
+    T = TypeVar("T")
+
+    class Container(Generic[T]):
+        def __init__(self, items: list[T]):
+            self.items = items
+
+        def first(self) -> T | None:
+            return self.items[0] if self.items else None
+
+        def filter(self, predicate) -> "Container[T]":
+            return Container([x for x in self.items if predicate(x)])
+
+    @runtime_checkable
+    class Displayable(Protocol):
+        def __str__(self) -> str: ...
+
+    nums = Container([1, 2, 3, 4, 5])
+    evens = nums.filter(lambda x: x % 2 == 0)
+    print(f"Even numbers: {evens.items}")
+    print(f"First: {nums.first()}")
+
+type_hints_advanced()
+<|math|>
+Type hints improve code clarity and enable static analysis
+<|tool|>
+{"name": "web_search", "arguments": {"query": "Python typing module"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def async_patterns():
+    import asyncio
+    from dataclasses import dataclass
+
+    @dataclass
+    class Task:
+        name: str
+        duration: float
+
+    async def run_task(task: Task) -> str:
+        print(f"Starting {task.name}")
+        await asyncio.sleep(task.duration)
+        print(f"Finished {task.name}")
+        return task.name
+
+    async def main():
+        tasks = [
+            Task("Download", 2),
+            Task("Process", 1),
+            Task("Upload", 3),
+        ]
+        results = await asyncio.gather(*[run_task(t) for t in tasks])
+        print(f"All done: {results}")
+
+    asyncio.run(main())
+
+async_patterns()
+<|math|>
+Semaphore limits concurrent access to shared resources
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('Async patterns test passed')}"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def protocol_examples():
+    from typing import Protocol, runtime_checkable
+
+    @runtime_checkable
+    class Comparable(Protocol):
+        def __lt__(self, other) -> bool: ...
+
+    class Temperature:
+        def __init__(self, celsius: float):
+            self.celsius = celsius
+
+        def __lt__(self, other: "Temperature") -> bool:
+            return self.celsius < other.celsius
+
+        def __repr__(self) -> str:
+            return f"{self.celsius}°C"
+
+    def find_min(items: list[Comparable]) -> Comparable:
+        return min(items)
+
+    temps = [Temperature(20), Temperature(35), Temperature(15)]
+    coldest = find_min(temps)
+    print(f"Coldest: {coldest}")
+
+protocol_examples()
+<|math|>
+Structural subtyping via protocols enables duck typing with type safety
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "protocols.py", "content": "class Comparable(Protocol): pass"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def data_pipeline():
+    from functools import reduce
+
+    def map_filter_reduce(data):
+        mapped = list(map(lambda x: x ** 2, data))
+        filtered = list(filter(lambda x: x > 10, mapped))
+        reduced = reduce(lambda a, b: a + b, filtered, 0)
+        return mapped, filtered, reduced
+
+    data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    mapped, filtered, total = map_filter_reduce(data)
+    print(f"Mapped: {mapped[:5]}...")
+    print(f"Filtered (>10): {filtered}")
+    print(f"Sum: {total}")
+
+data_pipeline()
+<|math|>
+Functional programming emphasizes pure functions and immutability
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.dart"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def pattern_matching():
+    from dataclasses import dataclass
+    from typing import Union
+
+    @dataclass
+    class Success:
+        value: str
+
+    @dataclass
+    class Error:
+        message: str
+
+    Result = Union[Success, Error]
+
+    def handle_result(result: Result) -> str:
+        match result:
+            case Success(value=v):
+                return f"Success: {v}"
+            case Error(message=m):
+                return f"Error: {m}"
+            case _:
+                return "Unknown"
+
+    results = [Success("Data loaded"), Error("Timeout")]
+    for r in results:
+        print(handle_result(r))
+
+pattern_matching()
+<|math|>
+Algebraic data types model data with distinct variants
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "brie_model_server"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def observer_pattern():
+    class EventEmitter:
+        def __init__(self):
+            self._listeners = {}
+
+        def on(self, event: str, callback):
+            self._listeners.setdefault(event, []).append(callback)
+
+        def off(self, event: str, callback):
+            if event in self._listeners:
+                self._listeners[event] = [
+                    cb for cb in self._listeners[event] if cb != callback
+                ]
+
+        def emit(self, event: str, *args, **kwargs):
+            for cb in self._listeners.get(event, []):
+                cb(*args, **kwargs)
+
+    emitter = EventEmitter()
+
+    def on_data(data):
+        print(f"Data received: {data}")
+
+    def on_error(error):
+        print(f"Error: {error}")
+
+    emitter.on("data", on_data)
+    emitter.on("error", on_error)
+    emitter.emit("data", {"key": "value"})
+    emitter.emit("error", "Something went wrong")
+
+observer_pattern()
+<|math|>
+The Observer pattern enables loose coupling between components
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "docker-compose.yml"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def strategy_pattern():
+    from typing import Callable
+
+    class Sorter:
+        def __init__(self, strategy: Callable):
+            self.strategy = strategy
+
+        def sort(self, data: list) -> list:
+            return self.strategy(data)
+
+    bubble_sort = lambda arr: sorted(arr)
+    quicksort = lambda arr: sorted(arr, key=lambda x: x)
+    custom_sort = lambda arr: sorted(arr, reverse=True)
+
+    data = [5, 2, 8, 1, 9, 3]
+
+    for name, strategy in [("Ascending", bubble_sort), ("Custom", custom_sort)]:
+        sorter = Sorter(strategy)
+        print(f"{name}: {sorter.sort(data)}")
+
+strategy_pattern()
+<|math|>
+Strategy pattern enables selecting algorithms at runtime
+<|tool|>
+{"name": "web_search", "arguments": {"query": "design patterns Python"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def factory_pattern():
+    from dataclasses import dataclass
+    from typing import Protocol
+
+    @dataclass
+    class Point:
+        x: float
+        y: float
+
+    class Shape(Protocol):
+        def area(self) -> float: ...
+
+    @dataclass
+    class Circle:
+        center: Point
+        radius: float
+
+        def area(self) -> float:
+            import math
+            return math.pi * self.radius ** 2
+
+    @dataclass
+    class Rectangle:
+        corner: Point
+        width: float
+        height: float
+
+        def area(self) -> float:
+            return self.width * self.height
+
+    class ShapeFactory:
+        @staticmethod
+        def create_circle(x, y, r) -> Circle:
+            return Circle(Point(x, y), r)
+
+        @staticmethod
+        def create_rectangle(x, y, w, h) -> Rectangle:
+            return Rectangle(Point(x, y), w, h)
+
+    circle = ShapeFactory.create_circle(0, 0, 5)
+    rect = ShapeFactory.create_rectangle(0, 0, 4, 6)
+    print(f"Circle area: {circle.area():.2f}")
+    print(f"Rectangle area: {rect.area():.2f}")
+
+factory_pattern()
+<|math|>
+Factory pattern encapsulates object creation logic
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('Factory pattern test passed')}"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def builder_pattern():
+    from dataclasses import dataclass, field
+
+    @dataclass
+    class QueryBuilder:
+        _table: str = ""
+        _conditions: list = field(default_factory=list)
+        _order_by: str = ""
+        _limit: int = 0
+
+        def from_table(self, table: str) -> "QueryBuilder":
+            self._table = table
+            return self
+
+        def where(self, condition: str) -> "QueryBuilder":
+            self._conditions.append(condition)
+            return self
+
+        def order(self, field: str) -> "QueryBuilder":
+            self._order_by = field
+            return self
+
+        def take(self, n: int) -> "QueryBuilder":
+            self._limit = n
+            return self
+
+        def build(self) -> str:
+            query = f"SELECT * FROM {self._table}"
+            if self._conditions:
+                query += " WHERE " + " AND ".join(self._conditions)
+            if self._order_by:
+                query += f" ORDER BY {self._order_by}"
+            if self._limit:
+                query += f" LIMIT {self._limit}"
+            return query
+
+    query = (
+        QueryBuilder()
+        .from_table("users")
+        .where("age > 18")
+        .where("active = 1")
+        .order("name")
+        .take(10)
+        .build()
+    )
+    print(query)
+
+builder_pattern()
+<|math|>
+Builder pattern separates construction from representation
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "query.py", "content": "class QueryBuilder: pass"}}
+
+<|thinking|>
+Let me explain the solution.
+<|code|>
+def composite_pattern():
+    class Component:
+        def operation(self) -> str:
+            raise NotImplementedError
+
+    class Leaf(Component):
+        def __init__(self, name: str):
+            self.name = name
+
+        def operation(self) -> str:
+            return self.name
+
+    class Composite(Component):
+        def __init__(self, name: str):
+            self.name = name
+            self.children = []
+
+        def add(self, component: Component):
+            self.children.append(component)
+
+        def operation(self) -> str:
+            results = [child.operation() for child in self.children]
+            return f"{self.name}[{', '.join(results)}]"
+
+    root = Composite("root")
+    root.add(Leaf("leaf1"))
+    branch = Composite("branch")
+    branch.add(Leaf("leaf2"))
+    branch.add(Leaf("leaf3"))
+    root.add(branch)
+
+    print(root.operation())
+
+composite_pattern()
+<|math|>
+Composite pattern treats individual objects and compositions uniformly
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.py"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def decorator_as_class():
+    import functools
+
+    class CountCalls:
+        def __init__(self, func):
+            functools.update_wrapper(self, func)
+            self.func = func
+            self.count = 0
+
+        def __call__(self, *args, **kwargs):
+            self.count += 1
+            print(f"Call #{self.count} to {self.func.__name__}")
+            return self.func(*args, **kwargs)
+
+        def __get__(self, obj, objtype=None):
+            if obj is None:
+                return self
+            return lambda *args, **kwargs: self(obj, *args, **kwargs)
+
+    @CountCalls
+    def say_hello(name):
+        return f"Hello, {name}!"
+
+    print(say_hello("Alice"))
+    print(say_hello("Bob"))
+    print(f"Total calls: {say_hello.count}")
+
+decorator_as_class()
+<|math|>
+Descriptors enable managed attributes with __get__, __set__, __delete__
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "lib/screens/chat_screen.dart"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def descriptor_example():
+    class Validated:
+        def __init__(self, min_value=None, max_value=None):
+            self.min_value = min_value
+            self.max_value = max_value
+
+        def __set_name__(self, owner, name):
+            self.name = name
+
+        def __get__(self, obj, objtype=None):
+            if obj is None:
+                return self
+            return obj.__dict__.get(self.name)
+
+        def __set__(self, obj, value):
+            if self.min_value is not None and value < self.min_value:
+                raise ValueError(f"{self.name} must be >= {self.min_value}")
+            if self.max_value is not None and value > self.max_value:
+                raise ValueError(f"{self.name} must be <= {self.max_value}")
+            obj.__dict__[self.name] = value
+
+    class Student:
+        age = Validated(min_value=0, max_value=150)
+        grade = Validated(min_value=0, max_value=100)
+
+        def __init__(self, name, age, grade):
+            self.name = name
+            self.age = age
+            self.grade = grade
+
+    s = Student("Alice", 20, 95)
+    print(f"Student: {s.name}, Age: {s.age}")
+
+    try:
+        s.age = -5
+    except ValueError as e:
+        print(f"Validation error: {e}")
+
+descriptor_example()
+<|math|>
+Descriptors provide the mechanism behind properties, classmethods, staticmethods
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "lib/screens"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def caching_strategies():
+    from functools import lru_cache
+    import time
+
+    def memoize_with_ttl(ttl_seconds):
+        def decorator(func):
+            cache = {}
+            def wrapper(*args):
+                now = time.time()
+                if args in cache:
+                    result, timestamp = cache[args]
+                    if now - timestamp < ttl_seconds:
+                        return result
+                result = func(*args)
+                cache[args] = (result, now)
+                return result
+            return wrapper
+        return decorator
+
+    @memoize_with_ttl(ttl_seconds=2)
+    def expensive_calc(n):
+        print(f"Computing {n}...")
+        return n ** 2
+
+    print(expensive_calc(5))
+    print(expensive_calc(5))
+    time.sleep(3)
+    print(expensive_calc(5))
+
+caching_strategies()
+<|math|>
+Cache invalidation is one of the two hard problems in computer science
+<|tool|>
+{"name": "web_search", "arguments": {"query": "caching strategies"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def custom_exceptions():
+    class AppError(Exception):
+        def __init__(self, message, code=500):
+            super().__init__(message)
+            self.code = code
+
+    class NotFoundError(AppError):
+        def __init__(self, resource):
+            super().__init__(f"{resource} not found", 404)
+            self.resource = resource
+
+    class ValidationError(AppError):
+        def __init__(self, field, message):
+            super().__init__(f"Validation failed for {field}: {message}", 422)
+            self.field = field
+
+    def get_user(user_id):
+        if user_id < 0:
+            raise ValidationError("user_id", "must be positive")
+        if user_id > 1000:
+            raise NotFoundError("User")
+        return {"id": user_id, "name": f"User_{user_id}"}
+
+    for uid in [-1, 5, 2000]:
+        try:
+            user = get_user(uid)
+            print(f"Found: {user}")
+        except AppError as e:
+            print(f"Error {e.code}: {e}")
+
+custom_exceptions()
+<|math|>
+Exception hierarchies enable granular error handling
+<|tool|>
+{"name": "execute_python", "arguments": {"code": "print('Exception hierarchy test passed')}"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def logging_patterns():
+    import logging
+
+    logging.basicConfig(
+        level=logging.DEBUG,
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    )
+
+    logger = logging.getLogger("brie")
+
+    def process_data(data):
+        logger.debug(f"Processing {len(data)} items")
+        result = [x * 2 for x in data]
+        logger.info(f"Processed {len(result)} items")
+        return result
+
+    data = [1, 2, 3, 4, 5]
+    output = process_data(data)
+    logger.debug(f"Output: {output}")
+
+logging_patterns()
+<|math|>
+Structured logging enables better observability in production
+<|tool|>
+{"name": "write_file", "arguments": {"file_path": "app.log", "content": "2024-01-01 INFO Application started"}}
+
+<|thinking|>
+Let me explain the concept.
+<|code|>
+def testing_patterns():
+    class Calculator:
+        def add(self, a, b):
+            return a + b
+
+        def divide(self, a, b):
+            if b == 0:
+                raise ValueError("Division by zero")
+            return a / b
+
+    calc = Calculator()
+
+    assert calc.add(2, 3) == 5
+    assert calc.add(-1, 1) == 0
+    assert calc.add(0, 0) == 0
+
+    assert calc.divide(10, 2) == 5.0
+    assert calc.divide(7, 2) == 3.5
+
+    try:
+        calc.divide(1, 0)
+        assert False, "Should have raised"
+    except ValueError:
+        pass
+
+    print("All tests passed!")
+
+testing_patterns()
+<|math|>
+Test-driven development: write tests first, then implement
+<|tool|>
+{"name": "search_files", "arguments": {"pattern": "*.py"}}
+
+<|thinking|>
+Let me walk you through this.
+<|code|>
+def dependency_injection():
+    from dataclasses import dataclass
+    from typing import Protocol
+
+    class Logger(Protocol):
+        def log(self, message: str) -> None: ...
+
+    class ConsoleLogger:
+        def log(self, message: str) -> None:
+            print(f"[LOG] {message}")
+
+    class FileLogger:
+        def __init__(self, path: str):
+            self.path = path
+
+        def log(self, message: str) -> None:
+            print(f"[FILE:{self.path}] {message}")
+
+    @dataclass
+    class UserService:
+        logger: Logger
+
+        def create_user(self, name: str) -> dict:
+            user = {"name": name, "id": 1}
+            self.logger.log(f"Created user: {name}")
+            return user
+
+    console_service = UserService(logger=ConsoleLogger())
+    file_service = UserService(logger=FileLogger("users.log"))
+
+    console_service.create_user("Alice")
+    file_service.create_user("Bob")
+
+dependency_injection()
+<|math|>
+Dependency inversion principle: depend on abstractions, not concretions
+<|tool|>
+{"name": "read_file", "arguments": {"file_path": "README.md"}}
+
+<|thinking|>
+Here's the implementation.
+<|code|>
+def functional_programming():
+    from functools import reduce
+    from typing import Callable
+
+    def compose(*functions: Callable) -> Callable:
+        return reduce(lambda f, g: lambda *args: f(g(*args)), functions)
+
+    def pipe(*functions: Callable) -> Callable:
+        return reduce(lambda f, g: lambda x: g(f(x)), functions)
+
+    double = lambda x: x * 2
+    add_one = lambda x: x + 1
+    square = lambda x: x ** 2
+
+    composed = compose(square, double, add_one)
+    print(f"compose(square, double, add_one)(3) = {composed(3)}")
+
+    piped = pipe(double, add_one, square)
+    print(f"pipe(double, add_one, square)(3) = {piped(3)}")
+
+    transform = pipe(
+        lambda x: x * 2,
+        lambda x: x + 10,
+        lambda x: x ** 2
+    )
+    print(f"transform(5) = {transform(5)}")
+
+functional_programming()
+<|math|>
+Function composition: (f ∘ g)(x) = f(g(x))
+<|tool|>
+{"name": "list_directory", "arguments": {"path": "brie_model_lab"}}

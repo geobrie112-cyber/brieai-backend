@@ -1,0 +1,17 @@
+{
+  "name": "brie-worker",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:prod": "wrangler deploy --env production",
+    "dry-run": "wrangler deploy --dry-run",
+    "test:local": "node test_local.mjs",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.94.0"
+  }
+}

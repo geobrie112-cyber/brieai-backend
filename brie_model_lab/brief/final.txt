@@ -1,0 +1,17 @@
+permission|Do I need explicit permission from the organization before a pentest even if the site is public?|Can my supervisor sign the authorization if another company owns the app?
+scope|An assessment names one domain. Which subdomains are actually in scope?|Where do we put assets that are off limits to the assessment team?
+change|A second website was requested by phone halfway through the pentest. How do we update the scope?|Who signs off on a scope change after the first agreement?
+rules|What belongs in the engagement plan for our first assessment?|Why agree on rules of engagement before the work starts?
+schedule|Who should approve extra time after the scheduled window ends?|Our agreement specifies dates but leaves out the time zone. Is that an issue?
+provider|Is the hosting company's own platform covered by a tenant's authorization?|Which provider policies affect our cloud assessment?
+confidentiality|Can we give the findings to somebody who never signed the NDA?|What is the purpose of a confidentiality clause in a testing agreement?
+pause|An assessment coincides with an unexpected outage. Who makes the restart decision?|When should the tester use the emergency contact instead of carrying on?
+privacy|How should I react if private employee records show up on screen?|How much real personal data is appropriate for a security review?
+evidence|Do I redact private values from screenshots included as evidence?|Which details belong on a chain of custody form?
+retention|When may we delete our archived working files?|What should the retention agreement say about duplicate reports?
+report|How can I write a useful pentest report for executives?|Where should I document unassessed items in the final report?
+disclosure|Which private reporting channel should I use for a bug found unintentionally?|Is a vulnerability disclosure policy permission to test everything?
+retest|When can we schedule a retest for a repaired application?|Must a fresh approval be signed before the team verifies remediation?
+zmaccess|Which Zambian legislation addresses access that goes beyond a client's permission?|Does the Cyber Crimes Act in Zambia mention exceeding lawful authority?
+zmpermit|I plan to offer security assessments in Zambia. Who can clarify licensing?|Where is penetration testing listed as a cyber security service under Zambian law?
+zmprivacy|Which Zambian rules address collecting too much personal data?|What is the relevance of the Data Protection Act to a pentest in Lusaka?

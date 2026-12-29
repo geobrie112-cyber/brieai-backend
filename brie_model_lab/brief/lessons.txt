@@ -1,0 +1,135 @@
+@permission|Written authorization|guide
+Before a penetration test, confirm who can authorize work on each asset and obtain a written record of the permission.
+Identify the owner or authorized delegate, named testers, purpose, assets, limits, dates and who can withdraw approval. Check local law and provider terms separately.
+A classmate offers access to a university system. Ask the university's authorized representative to approve the proposed scope before proceeding.
+Who has authority to approve a university system assessment?
+The institution's authorized representative must confirm the scope. A student account alone establishes no authority to test the institution.
+permission to test|do I need written permission|pentest authorization|can I test a website without consent|lawful authority|is verbal approval enough|who can give me permission|owner consent|sign off on a pentest|permission letter|signed authorization form|is an invitation enough|client asked me to test|who signs the agreement|can a friend approve work|permission for a university project|is it legal to test a public website|what do i need before a pentest|legal penetration testing requirements|testing without permission|can a student authorize a test|test my own device|how to get approval|what makes penetration testing legal|how do i request permission for testing
+
+@scope|Scope and exclusions|guide
+A test scope names exactly which assets, accounts and activities the owner permits and what the team must leave alone.
+List environments, boundaries, excluded services, allowed activity, data limits and the agreed window. If the list is ambiguous, pause and ask the approver for a written clarification.
+A letter names a staging site. A similar production site is outside that letter until the owner explicitly includes it.
+Does authorization for a test site also cover the live service?
+Only if the approved scope explicitly covers both environments.
+what is scope|in scope and out of scope|define scope for a penetration test|how to set boundaries|what assets are covered|excluded systems|which applications can I test|scope checklist|testing outside the scope|is production covered if staging is approved|scope of work|are subdomains included|assets not on the list|what is excluded|limits on activities|rules for in scope targets|test scope template|are all accounts included|my client listed one website|which devices are included|scope document
+
+@change|Changing or withdrawing permission|guide
+Pause the affected work when the owner withdraws consent or requests an expansion beyond the current written scope.
+Record who requested the change and when. Obtain a new written decision from the appropriate authority, update the scope and tell everyone affected before restarting.
+A manager asks to add a second application halfway through a test. Record the request and wait for the authorized scope owner to sign the amendment.
+A new system is mentioned on a call. Can it be added immediately?
+Pause that addition until a valid amendment covers the new asset and all required parties agree.
+scope change|modify the scope|owner revoked permission|can I add another system|new asset after signing|scope creep|permission withdrawn|scope amendment|new domain requested during test|approval cancelled|client takes back consent|can i expand the test|add another website|client changed their mind|revoke authorization|scope extension|when to get new approval|stop after consent withdrawn
+
+@rules|Rules of engagement|guide
+Rules of engagement are the operating agreement for a security assessment. They define how the team works within the authorized scope.
+Include objectives, roles, allowed and excluded activities, working hours, contacts, data handling, escalation, stop conditions, recovery responsibilities and sign-off.
+A short plan could name a staging application, a two-hour window, an on-call owner and a requirement to stop on any service disruption.
+Which document should identify the emergency contact and stop conditions?
+Put them in the agreed rules of engagement and make them available to the whole team.
+rules of engagement|what are the roe|ROE checklist|engagement plan|how to prepare a testing plan|what goes into rules of engagement|draft rules of engagement|assessment plan template|planning a pentest|difference between scope and rules of engagement|who is responsible for what|ROE document|how to agree operating rules|write a rules of engagement document|pre engagement checklist|communication plan|what is an ROE|engagement letter checklist
+
+@schedule|Approved hours and expiry|guide
+Stay within the approved test window. If it ends, pause and obtain an approved extension before resuming.
+Document start and end times with a time zone, blackout periods, maintenance conflicts and the person authorized to revise the schedule.
+A two-hour assessment is unfinished at closing time. Record incomplete work and request a new window.
+Can a tester finish after the authorized window closes?
+Only after confirming a valid new window. Document what was left incomplete.
+testing window|authorization expired|how long can testing continue|time zone|outside approved hours|when can I start|test after midnight|work after deadline|approved schedule|test window closed|maintenance period|permission expired yesterday|continue after the end time|how to extend the schedule|blackout dates|testing hours|permission validity period|allowed time
+
+@provider|Third-party and cloud boundaries|guide
+Confirm who controls each layer of a shared service. A customer's permission may cover only their own application or tenant.
+Check the provider's current assessment policy and the contract. Identify excluded infrastructure, other tenants and any separate approval the provider requires.
+Approval for one company's hosted application leaves another customer's account outside the agreed boundary.
+Can a tenant authorize work on a neighbouring tenant's data?
+No. Separate ownership and legal authority must be established.
+cloud provider permission|third party approval|shared hosting|does the client own the server|other tenants|contractor owns part of our site|provider terms|is hosting covered|cloud service assessment|SaaS vendor|hosted by someone else|third party infrastructure|does my tenant permission cover the platform|external vendor consent|supplier owned systems|cloud rules for pentesting|shared server|outsourced services|third party systems
+
+@confidentiality|Confidentiality and contracts|guide
+A confidentiality agreement controls information sharing. It does not by itself give permission to conduct a penetration test.
+Confirm the permitted recipients, handling obligations, disclosure process and contract terms with the parties. Keep the authorization and scope explicit.
+A consultant signs an NDA. The team still waits for the client's approved assessment plan before starting.
+Does an NDA alone authorize a penetration test?
+No. Confirm a separate grant of authority or an explicit authorization clause covering the activity.
+NDA|non disclosure agreement|confidentiality|confidential report|is an NDA permission|liability clause|contract review|confidentiality agreement|non disclosure terms|who may see the results|sharing with contractors|what contract protects client secrets|indemnity|statement of work and NDA|can I tell a friend about findings|do I need an NDA|confidential information|non-disclosure agreement
+
+@pause|Stop conditions and incidents|guide
+If an assessment appears to disrupt service or reveal an unrelated incident, pause affected work and use the agreed incident contact.
+Keep a minimal factual record of the time, observations and notifications. Leave recovery and incident decisions to the responsible team and wait for an authorized restart.
+A system becomes unstable during an approved window. The tester stops, contacts the duty lead and records the response.
+What should a tester do first if a critical service becomes unavailable?
+Pause the work and follow the emergency communication plan.
+stop conditions|service outage during assessment|client system went down|service disruption|unexpected incident|emergency stop|when should I stop the test|who do I contact if something breaks|what if the site goes offline|system is unstable|incident response during testing|escalation contact|critical issue during pentest|pause testing|site stopped responding|unexpected downtime|emergency procedure|accidental damage|kill switch policy
+
+@privacy|Personal information and consent|guide
+Use synthetic records where possible. If real personal information appears unexpectedly, pause that activity and limit what you retain.
+Ask the responsible privacy contact to confirm the lawful basis, authorized purpose, recipients and incident process. Keep unrelated details out of the report.
+A test screen shows several customer names. Use a mock record or a redacted illustration rather than copying a customer list.
+Does a general test approval allow unrestricted copying of personal data?
+No. Assess lawful purpose, necessity and handling limits separately.
+customer records|privacy during testing|personal information|PII|real user data|private messages|how to protect personal data|sensitive records|data minimization|data minimisation|consent to process personal information|saw a customer's email|customer details appeared|staff details|privacy requirements|personal data protection|use test data|what if i see private data|data privacy|patient data|exposed personal details|real customer names
+
+@evidence|Evidence and redaction|guide
+Collect the least evidence needed to support a finding. Mask sensitive fields and restrict access to approved recipients.
+Record the observation, time, origin and handling history. Use approved secure storage and transfer methods. Preserve originals only when required and authorized.
+A screenshot can use a test account and a masked reference number. Record who collected it and who received the sanitized copy.
+What information makes an evidence handover traceable?
+Document the item, time, source, custodian and authorized recipient at each handover.
+chain of custody|evidence handling|screenshots|how do I redact evidence|mask sensitive fields|proof of a finding|transfer test evidence|security of evidence|how to document observations|protect evidence files|evidence log|redaction guidelines|safe proof|can i take screenshots|proof in a report|screenshot redaction|evidence collection|who handles evidence|secure evidence storage
+
+@retention|Retention and disposal|guide
+Agree how long assessment material can be kept and who will confirm its return or disposal.
+Inventory approved copies and backups, check preservation orders or other obligations with the owner, and document the agreed disposition. There is no universal retention period for every test.
+If the agreement sets a review date, ask the owner whether a preservation duty applies before disposing of records.
+Can every assessment file be deleted as soon as the report is delivered?
+Check the retention agreement and any preservation duties with the owner first.
+retention policy|how long to keep records|delete assessment files|data disposal|return documents|how long can we store evidence|erase evidence after the engagement|when to delete the report|retention period|end of engagement records|legal hold|data destruction|storage duration|backups of reports|dispose of sensitive files|when should we destroy copies|record retention
+
+@report|Reporting findings|guide
+Write a report that separates verified observations from assumptions and states exactly what the team assessed.
+Include the objective, authorized scope, exclusions, dates, evidence summary, impact, limitations, proposed remedy, responsible owner and follow-up date. Send it through an approved channel.
+An executive summary can explain the potential business effect, who owns the fix and what remains unverified without including live customer details.
+If a system was excluded, how should it appear in the final report?
+List it as excluded or unassessed. Do not imply that it passed.
+pentest report|how do I report findings|executive summary|report template|remediation plan|writing the assessment results|what belongs in a report|report limitations|format of a pentest report|how to write a finding|risk rating|reporting to management|business impact|what goes in the final report|security assessment report|report a vulnerability to my client|what to include in findings|recommendations in the report|report checklist
+
+@disclosure|Responsible disclosure|guide
+If you notice a problem outside an assigned assessment, stop further investigation and look for an official reporting channel.
+Check the organization's published disclosure terms. Send a minimal private description and ask how to share necessary evidence. Agree on publication with the appropriate parties and check any legal duties.
+An issue appears during ordinary use. The reporter sends a short private notice to the published contact and waits for guidance.
+Does an invitation to report issues automatically cover every system?
+No. Check the policy's precise boundaries and terms before considering any further activity.
+responsible disclosure|bug bounty rules|vulnerability disclosure policy|can i publish findings|safe harbor|I noticed a bug by accident|how to notify the owner|coordinated disclosure|public disclosure|report a bug without permission|bug bounty scope|can I post the issue online|permission to publish a report|accidental discovery|contacting the organisation privately|disclosure timeline|tell the public about the bug|VDP|report an issue to a website owner
+
+@retest|Retesting after a fix|guide
+Confirm that the original approval still covers the retest, including its scope, people and dates. Obtain fresh approval if anything has expired or changed.
+Agree on what counts as a fix. Document the outcome for each original finding, any untested items and who accepts remaining risk.
+A fix arrives after the agreed window. Schedule an authorized follow-up and keep the old finding open until it is verified.
+Is a developer's statement that a fix shipped enough to mark the finding verified?
+Record the developer's statement separately from the result of an authorized retest.
+retest permission|can I verify a fix|follow up after remediation|retesting requirements|retest authorization|do i need new approval after the fix|verify remediation|closure criteria|check the patch again|retesting schedule|confirming a fix|retest report|mark a finding closed|repeat assessment|validate the fix|re test after a patch|permission for a second test
+
+@zmaccess|Zambia · Authority and access|access
+Zambia's Cyber Crimes Act No. 4 of 2025, section 3, addresses intentional access or monitoring without lawful authority or beyond its limits.
+For proposed work in Zambia, check the current Act, the authority of the approving party, the agreed limits and any separate licensing or privacy obligations with qualified local counsel.
+An institution approves one application. Access to a different service raises a separate question of authority even if the same institution runs it.
+Which Zambian law addresses exceeding authority when accessing a computer system?
+See section 3 of the Cyber Crimes Act No. 4 of 2025. Check the current legal text before relying on it.
+Zambia cyber crimes act|is penetration testing legal in Zambia|Zambian law on unauthorized access|Zambia cybercrime section 3|exceeding authority in Zambia|legal requirements for pentesting in Zambia|cyber crimes act 2025|Zambia computer access law|unlawful monitoring in Zambia|is hacking legal in Zambia|Zambian cyber law|lawful authority in Lusaka|Zambia access without permission|act number 4 of 2025|what laws apply in Zambia|Zambia law for a security assessment|Zambia computer crime|laws on unauthorised access in Zambia
+
+@zmpermit|Zambia · Service licensing|licence
+Sections 41 and 42 of Zambia's Cyber Security Act No. 3 of 2025 list penetration testing as a cyber security service and set a licensing requirement for providers.
+Check how the current Act, regulations and licence conditions apply to your exact role with the competent authority or a Zambian lawyer before offering services. A client's permission is a separate question.
+Before accepting a client engagement in Zambia, confirm the service provider's licensing position as well as the client's authority to approve the work.
+Can client permission alone settle a provider's licensing position in Zambia?
+No. Confirm service licensing separately under the applicable legislation.
+Zambia cyber security licence|do I need a license to provide penetration testing in Zambia|who can provide security services in Zambia|licensing in Zambia|section 41 and 42|Zambian cyber security act|provider licence in Lusaka|is client permission enough for a freelancer in Zambia|certification or licensing in Zambia|Zambia license requirements|selling penetration testing services in Zambia|Zambian security service providers|Zambia licence for pentesters|licensing for cyber security providers in Zambia|Zambia cybersecurity licence|act 3 of 2025
+
+@zmprivacy|Zambia · Data protection|data
+Section 12 of Zambia's Data Protection Act No. 3 of 2021 sets principles for processing personal data, including purpose limits, minimization, secure handling and retention.
+Confirm the lawful basis, scope of processing and any transfer or notification duties with the data controller and a qualified adviser. Check for later amendments and applicable regulations.
+For a report in Zambia, ask whether a masked test record proves the point without exposing the identities of real customers.
+Which Zambian statute sets out principles for processing personal information?
+See section 12 of the Data Protection Act No. 3 of 2021.
+Zambia data protection act|Zambian privacy law|Zambia data minimisation|processing personal data in Zambia|Zambia customer records|data protection act 2021|legal data requirements Zambia|privacy in Lusaka|personal information under Zambian law|Zambia data retention requirements|section 12 personal data|Zambia data controller obligations|Zambia handling sensitive personal details|data protection Zambia|Zambian privacy rules|data handling under the Zambia data protection act

@@ -2,6 +2,10 @@
 
 This Worker is BRIE's public API gateway. It should authenticate Flutter clients, protect admin knowledge, rate-limit traffic, call the private BRIE model server when configured, and fall back to the local tiny from-scratch model only for development continuity.
 
+## BRIE Scope
+
+Use `/legal` or the chat mode `pentest-legal` for the [specialist model, sources and evaluation](../brief/README.md). It runs entirely inside this Worker and returns reference-backed lessons. The health endpoint reports the specialist alongside the general model.
+
 ## Public Endpoints
 
 - `GET /health`

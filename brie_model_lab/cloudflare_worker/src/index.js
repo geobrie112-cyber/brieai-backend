@@ -1,3 +1,4 @@
+import { scopeAnswer, specialist } from "./scope.js";
 import { conversation, preferences, personalAnswer, formatAnswer } from "./conversation.js";
 import { MODEL_DATA } from "./model_data.js";
 import { RESPONSE_MEMORY } from "./response_memory.js";
@@ -65,8 +66,9 @@ async function handleRequest(request, env, ctx) {
       ok: true,
       model: MODEL_DATA.name,
       type: "from-scratch-tiny-character-model",
-      assistantVersion: "3.1",
-      supports: ["recent_history", "personal_rules", "study", "calculation"],
+      assistantVersion: "3.2",
+      specialist,
+      supports: ["pentest-legal", "recent_history", "personal_rules", "study", "calculation"],
       storage: {
         d1: Boolean(env.BRIE_DB),
         r2: Boolean(env.BRIE_PROJECTS),
@@ -172,6 +174,15 @@ async function handleChat(request, env, ctx) {
       : crypto.randomUUID();
   const profile = preferences(body.preferences);
   const history = conversation(body.conversationHistory, message, profile);
+  const scoped = scopeAnswer(message, mode, history, profile);
+  if (scoped) {
+    // Reuse the bounded client transcript without writing the case to the messages table.
+    return jsonResponse({
+      ...scoped, learned: false, model: specialist.name, fromScratch: true,
+      contextTurns: history.length, route: "pentest-legal", conversationId,
+      language: "English", maxTokens, temperature,
+    }, 200, request, env);
+  }
   const projectContext = sanitizeProjectContext(body.projectContext);
   const personal = personalAnswer(message, history, profile);
   // Handle private follow-ups before any external lookup. No private context is appended to searches.

@@ -1,0 +1,17 @@
+permission|Our head of department gave a verbal yes to a security assessment. Would you ask for a signature?|Who should provide written approval for a college's web app?|Does being an employee give me permission to test the company network?
+scope|Which environments should a pentest explicitly exclude?|If only the training portal is named, is production within scope?|Do I include the list of prohibited activities alongside authorized assets?
+change|A company withdrew permission in the middle of our work. What now?|How should I handle an amendment adding extra assets?|Can I expand the scope on the client's verbal request?
+rules|What goes into the rules of engagement for an independent assessor?|Could you outline an ROE for a school's review?|Where do we document the team's roles and responsibilities before an assessment?
+schedule|What happens if our approved testing hours have passed?|Can we keep working when written authority expires tonight?|How should teams in two time zones agree on the assessment window?
+provider|Our service runs on a vendor's infrastructure. Whose terms apply?|Is consent from one cloud tenant enough for shared resources?|Does our permission extend to an outsourced hosting partner?
+confidentiality|Our customer sent a signed confidentiality agreement. Can work start?|Does a non disclosure contract grant access rights?|How should the NDA describe allowed recipients?
+pause|Who should we alert if the web service suddenly goes offline?|Users say the app became unstable during the review. Should the team pause?|What should the lead record after an emergency stop?
+privacy|A customer list appeared where we expected dummy data. What next?|How can we minimise personal information during an assessment?|Should we use synthetic records instead of real client details?
+evidence|What should the chain of custody say about a transfer?|Can an assessor include an unmasked screenshot as proof?|Who is allowed to receive a copy of the evidence?
+retention|Should old copies be kept indefinitely once the job ends?|How do we set a destruction date for assessment files?|Does the client need to confirm disposal of backups?
+report|What goes in the written summary for senior management?|How can I state the limitations of an assessment in the report?|Which parts of a finding should be documented for the client?
+disclosure|I spotted an issue by accident while using a site. Who should I notify?|Can an independent researcher publish a bug before hearing back?|Where do I find the terms for responsible disclosure?
+retest|Do we still have permission to check the fix after the old dates?|The developer claims the patch worked. Can this finding be closed?|What needs to be agreed before a follow up review of remediation?
+zmaccess|What does Zambian law say about a tester going beyond their authority?|Where does Zambia address intentional computer access without permission?|Which Act in Zambia deals with unauthorized monitoring?
+zmpermit|Do Zambian pentest providers need to be licensed?|Which sections of Zambia's Cyber Security Act cover penetration testing as a service?|What licence checks apply to a consultancy in Lusaka?
+zmprivacy|What are Zambia's requirements on limiting the use of personal information?|Which statute in Zambia sets out the principles for data processing?|How is privacy handled under section 12 in Zambia?

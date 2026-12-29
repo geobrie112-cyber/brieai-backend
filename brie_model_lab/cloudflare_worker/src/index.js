@@ -1,3 +1,4 @@
+import {reasonLocally, metadata as brain} from './reasoning.js';
 import { scopeAnswer, specialist } from "./scope.js";
 import { conversation, preferences, personalAnswer, formatAnswer } from "./conversation.js";
 import { MODEL_DATA } from "./model_data.js";
@@ -66,9 +67,10 @@ async function handleRequest(request, env, ctx) {
       ok: true,
       model: MODEL_DATA.name,
       type: "from-scratch-tiny-character-model",
-      assistantVersion: "4.1",
+      assistantVersion: "5.0",
+      reasoning: {name:brain.name,parameters:brain.parameters,words:brain.words},
       specialist,
-      supports: ["scope_generated", "pentest-legal", "recent_history", "personal_rules", "study", "calculation"],
+      supports: ["local_inference", "local_generation", "scope_generated", "pentest-legal", "recent_history", "personal_rules", "study", "calculation"],
       storage: {
         d1: Boolean(env.BRIE_DB),
         r2: Boolean(env.BRIE_PROJECTS),
@@ -174,6 +176,11 @@ async function handleChat(request, env, ctx) {
       : crypto.randomUUID();
   const profile = preferences(body.preferences);
   const history = conversation(body.conversationHistory, message, profile);
+  const local=reasonLocally(message,history,profile,mode);
+  if(local)return jsonResponse({
+    ...local,model:brain.name,fromScratch:true,modelUsed:local.answerSource.startsWith("local_"),learned:false,sources:[],
+    contextTurns:history.length,route:"reason",conversationId,language:"English",maxTokens,temperature,
+  },200,request,env);
   const scoped = scopeAnswer(message, mode, history, profile);
   if (scoped) {
     // Reuse the bounded client transcript without writing the case to the messages table.

@@ -2,6 +2,10 @@
 
 This Worker is BRIE's public API gateway. It should authenticate Flutter clients, protect admin knowledge, rate-limit traffic, call the private BRIE model server when configured, and fall back to the local tiny from-scratch model only for development continuity.
 
+## BRIE Reason 1
+
+See [local reasoning, examples, limitations and training](training/REASON.md). Use `/reason` in chat.
+
 ## BRIE Scope
 
 Use `/scope` or `/legal` for [BRIE Scope Word 2.2](training/README.md). The original [legal topic router](../brief/README.md) remains part of the specialist.

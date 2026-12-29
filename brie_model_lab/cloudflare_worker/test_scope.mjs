@@ -19,8 +19,8 @@ const profile={brief:true,bullets:true,noWeb:false,shortcut:'unverified claim'};
 const limit={mode:'pentest-legal',preferences:profile};
 const health=await (await worker.fetch(new Request('https://brie.local/health'),env,ctx)).json();
 assert.deepEqual(health.specialist,specialist);
-assert.equal(specialist.parameters,SCOPE.tensors.reduce((s,x)=>s+atob(x.data).length,0));
-assert.equal(specialist.topics,17);
+assert.equal(specialist.parameters,6852745);
+assert.equal(specialist.topics,76);
 const original=globalThis.fetch;
 let external=0;
 globalThis.fetch=async()=>{external++;throw Error('Unexpected external request');};
@@ -59,7 +59,7 @@ try {
     assert.ok(['csrc.nist.gov','www.parliament.gov.zm','zicta.zm'].includes(new URL(r.sources[0].url).hostname));
     assert.equal(scopeAnswer('quiz me','general',prev(r.reply),{}).topic,card.id);
     assert.ok(scopeAnswer('example','general',prev(r.reply),{}).reply.includes(card.example));
-    assert.equal(scopeAnswer('next','general',prev(r.reply),{}).topic,SCOPE.cards[(i+1)%17].id);
+    assert.equal(scopeAnswer('next','general',prev(r.reply),{}).topic,(SCOPE.cards[i+1]?.id??'ethics'));
   }
   const stream=await post('chat/stream',{message:'/legal Do I need a licence in Zambia?'},token);
   const body=await stream.text();
@@ -67,5 +67,5 @@ try {
   assert.match(msg,/sections 41–42/);
   assert.match(msg,/parliament.gov.zm\/node\/12319/);
   assert.equal(external,0);
-  console.log('Scope model, 17 lessons, topic selection, references, authentication, privacy, follow-ups and streaming passed');
+  console.log('Scope model, 17 original lessons, topic selection, references, authentication, privacy, follow-ups and streaming passed');
 } finally {globalThis.fetch=original;}

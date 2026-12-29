@@ -4,7 +4,7 @@ This Worker is BRIE's public API gateway. It should authenticate Flutter clients
 
 ## BRIE Scope
 
-Use `/legal` or the chat mode `pentest-legal` for the [specialist model, sources and evaluation](../brief/README.md). It runs entirely inside this Worker and returns reference-backed lessons. The health endpoint reports the specialist alongside the general model.
+Use `/scope` or `/legal` for [BRIE Scope Word 2.2](training/README.md). The original [legal topic router](../brief/README.md) remains part of the specialist.
 
 ## Public Endpoints
 

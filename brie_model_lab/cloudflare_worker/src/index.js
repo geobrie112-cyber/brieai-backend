@@ -66,9 +66,9 @@ async function handleRequest(request, env, ctx) {
       ok: true,
       model: MODEL_DATA.name,
       type: "from-scratch-tiny-character-model",
-      assistantVersion: "3.2",
+      assistantVersion: "4.1",
       specialist,
-      supports: ["pentest-legal", "recent_history", "personal_rules", "study", "calculation"],
+      supports: ["scope_generated", "pentest-legal", "recent_history", "personal_rules", "study", "calculation"],
       storage: {
         d1: Boolean(env.BRIE_DB),
         r2: Boolean(env.BRIE_PROJECTS),

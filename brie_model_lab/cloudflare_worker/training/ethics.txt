@@ -1,0 +1,83 @@
+review|Independent peer review|peer review,second opinion,independent review,review my report
+=quality review|a second reviewer can catch assumptions that the original assessor missed
+!who independent|choose a reviewer with relevant experience and no stake in the outcome
+!privacy evidence|share only the evidence needed for review through the agreed channel
+!disagree disagreement|record unresolved disagreements alongside the evidence for each interpretation
+=example|a reviewer might notice that a conclusion covers systems outside the sample
+
+pressure|Pressure to hide findings|hide a finding,hide findings,hide a vulnerability,omit findings,omit a finding,pressure to hide,conceal findings,hide the results,hide a serious finding
+=trust accuracy|omitting a material finding can leave decision makers with a misleading picture of risk
+!client manager boss|ask which part of the evidence the requester disputes
+!correct evidence|correct factual errors while preserving a record of the revision
+!escalate insist|raise unresolved pressure through the agreed independent reporting channel
+=example|removing personal details differs from concealing the impact of a finding
+
+accessible|Accessible security reporting|accessible report,accessible reports,accessibility,screen readers,colour blindness,color blindness
+=why inclusion|accessible reports help people with different abilities act on security advice
+!colour color severity|pair each severity colour with a written label
+!screen readers charts|provide a text summary for every chart and use descriptive headings
+!check verify|check the reading order with a screen reader before distribution
+=example|a red icon alone can leave the priority unclear
+
+correction|Correcting a published report|correct a report,report correction,wrong report,incorrect report,retract a finding,report erratum,report mistake
+=why accuracy|a correction lets readers revisit decisions based on inaccurate information
+!mistake wrong|identify the affected version and the exact claim that changed
+!notify recipients|send the corrected assessment to authorized recipients through the original secure channel
+!version history|mark the earlier version as superseded and record the reason
+=example|an incorrect severity rating can change the order of repair work
+
+reuse|Reusing assessment material|portfolio,case study,conference talk,reuse evidence,reuse screenshots,publish screenshots
+=permission|permission to assess a system does not automatically cover publication
+!approval consent|confirm the approved audience and purpose before reusing any material
+!screenshots privacy|replace real examples with synthetic data when teaching
+!review details|check whether combined details could identify the organization
+=example|an unusual project date can identify a client even without a name
+
+automation|Human review of automated findings|automated findings,scanner results,automated reports,ai generated reports,ai generated findings,human review
+=why trust|a tool prediction is a lead rather than a confirmed finding
+!check validate|compare the claim with authorized evidence and the actual system context
+!uncertainty confidence|separate confirmed observations from uncertain interpretations
+!review approval|assign a named reviewer before releasing the report
+=example|a product label alone may omit an installed security update
+
+interest|Gifts and independence|client gift,accept gifts,accept a gift,gifts and hospitality,bribe,personal benefit
+=why influence|a personal benefit can undermine trust in an independent assessment
+!offer gift|disclose the offer through the relevant conflict process
+!payment pressure|decline benefits tied to a particular conclusion
+!independent review|request an independent reviewer when impartiality is in doubt
+=example|a bonus for reporting no problems creates pressure to overlook evidence
+
+handoff|Responsible project handover|project handover,leaving a project,assessor handover,end of engagement,offboarding
+=ownership|a clear handover keeps unresolved risks visible after an assessment ends
+!owner tasks|assign an owner and a review date to each outstanding issue
+!access accounts|confirm that temporary access has been removed by the administrator
+!evidence records|document the agreed destination of retained evidence
+=example|a departing assessor may hold the only copy of a pending decision
+
+participation|Voluntary participation|voluntary participation,opt out,participant consent,student volunteers,employee volunteers,coercion
+=power pressure|a power imbalance can make a nominal choice feel compulsory
+!consent explain|explain the purpose and data use in language participants understand
+!alternative grades|offer a meaningful alternative without a penalty for declining
+!withdraw concerns|provide a private route for questions or withdrawal requests
+=example|students may feel pressured when participation affects grades
+
+attribution|Credit and attribution|plagiarism,attribution,give credit,credit researchers,take credit,copy a report
+=why credit|accurate attribution helps readers trace the origin of an idea
+!sources cite|distinguish original observations from material supplied by other people
+!license reuse|check reuse terms before including third party material
+!privacy name|confirm how contributors wish to be credited before sharing their names
+=example|a public reference can credit a method without identifying a confidential client
+
+stake|Public interest and affected people|public interest,affected communities,affected people,social impact,community impact
+=why affected|security decisions can affect people outside the commissioning organization
+!identify users|identify who depends on the service and who bears the risk of disruption
+!alternatives impact|compare lower impact alternatives with the expected benefit
+!consult representatives|invite feedback from affected groups through an appropriate representative
+=example|a service interruption may disproportionately affect users without another access channel
+
+trainingdata|Assessment data and AI training|training data,train an ai,train a model,ai training,upload a report,ai tools
+=purpose reuse|permission to prepare a report does not establish permission to train a model
+!approval use|confirm the permitted purpose and destination before sharing assessment data
+!synthetic examples|use synthetic examples to avoid including real client records
+!retention provider|review retention and access arrangements with the responsible data owner
+=example|a support transcript may contain identifiers unrelated to the learning task

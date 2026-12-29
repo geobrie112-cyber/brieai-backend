@@ -11,6 +11,7 @@ export function preferences(input) {
   const name=plain(p.name,38);
   return {
     name:/^[\p{L}\p{N} .'’-]+$/u.test(name)?name:'',
+    order:['reason','actions'].includes(p.order)?p.order:null,
     brief:p.brief===true, steps:p.steps===true, bullets:p.bullets===true,
     noWeb:p.noWeb===true, useHistory:p.useHistory!==false,
     shortcut:plain(p.shortcut,320),

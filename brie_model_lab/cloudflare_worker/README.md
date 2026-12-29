@@ -39,3 +39,26 @@ npm.cmd run dry-run
 ```
 
 Do not deploy the secured gateway until secrets, D1, and R2 are configured for the target environment.
+
+## Personal chat and recent context
+
+Both JSON and streaming chat use the same response path. Send the recent transcript as
+`conversationHistory` with roles `user` and `assistant`. The Worker drops the duplicate
+current turn, caps the history at 12 messages and 7,200 characters, and ignores other roles.
+The web app supplies at most 10 entries including the new message. History comes from the
+request. The server does not load earlier chats by anonymous device ID. The existing D1
+transcript log remains separate. Clearing browser history does not purge server records.
+
+Optional `preferences` fields include name, useHistory, brief, steps, bullets, noWeb, pins
+and a matched shortcut. Pins are pairs of labels and values. Preferences are untrusted
+display or answer data, never executable instructions or permissions. Use noWeb to
+suppress public lookups. BRIE never appends history or saved facts to web searches.
+
+The engine combines BRIE's own response library, topic lessons, deterministic arithmetic,
+unit conversions, short extracts of pasted text and web retrieval. The small character
+model ranks tied candidates and can complete supported replies. Unconfirmed drafts do
+not become factual answers. This does not retrain the checkpoint. If a private BRIE
+server is configured, it receives the bounded context on model requests.
+
+Run `npm run test:local` with Node 22 or later. The tests use local mocks and the included
+model, with no external AI calls. Deploy the Worker before publishing the web client.

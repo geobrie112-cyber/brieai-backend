@@ -133,7 +133,7 @@ const math = await json(mathResponse);
 assert(math.reply === "The answer is 20.", `expected math helper, got ${math.reply}`);
 assert(!("raw" in math), "production response should not expose raw model output");
 assert(!("modelReply" in math), "production response should not expose modelReply");
-assert(math.modelUsed === true, "model output should participate in orchestration");
+assert(math.modelUsed === false && math.answerSource === "context", "calculation should be exact and identified honestly");
 
 const learnedResponse = await request("/v1/chat", {
   method: "POST",

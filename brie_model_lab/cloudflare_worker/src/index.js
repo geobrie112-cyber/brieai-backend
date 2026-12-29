@@ -1,3 +1,4 @@
+import { conversation, preferences, personalAnswer, formatAnswer } from "./conversation.js";
 import { MODEL_DATA } from "./model_data.js";
 import { RESPONSE_MEMORY } from "./response_memory.js";
 
@@ -6,7 +7,7 @@ const DEFAULT_ALLOWED_ORIGINS = [
   "http://127.0.0.1",
   "https://brieai-frontend.pages.dev",
 ];
-const MAX_CHAT_BYTES = 12_000;
+const MAX_CHAT_BYTES = 128_000;
 const MAX_PROMPT_CHARS = 8_000;
 const MAX_KNOWLEDGE_CHARS = 4_000;
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 14;
@@ -64,6 +65,8 @@ async function handleRequest(request, env, ctx) {
       ok: true,
       model: MODEL_DATA.name,
       type: "from-scratch-tiny-character-model",
+      assistantVersion: "3.1",
+      supports: ["recent_history", "personal_rules", "study", "calculation"],
       storage: {
         d1: Boolean(env.BRIE_DB),
         r2: Boolean(env.BRIE_PROJECTS),
@@ -136,7 +139,7 @@ async function handleChat(request, env, ctx) {
     return rate.response;
   }
 
-  const body = await readJson(request);
+  const body = await readJson(request, false, MAX_CHAT_BYTES);
   if (body.error) {
     return errorResponse("invalid_json", body.error, 400, request, env);
   }
@@ -149,7 +152,7 @@ async function handleChat(request, env, ctx) {
     return errorResponse("prompt_too_large", "Message is too large for this BRIE endpoint.", 413, request, env);
   }
 
-  if (/^\s*(learn|teach)\s*:?\s*/i.test(message)) {
+  if (/^\s*(learn|teach)\s*(?::|.*=>)/i.test(message)) {
     await auditLog(env, ctx, auth.user.userId, "blocked_inline_teach", { path: new URL(request.url).pathname });
     return errorResponse(
       "teaching_requires_admin",
@@ -162,40 +165,38 @@ async function handleChat(request, env, ctx) {
 
   const maxTokens = clampNumber(body.maxTokens, 20, 220, 120);
   const temperature = clampNumber(body.temperature, 0.05, 1.2, 0.2);
-  const mode = typeof body.mode === "string" ? body.mode : "general";
+  const mode = typeof body.mode === "string" ? body.mode.slice(0,40) : "general";
   const conversationId =
     typeof body.conversationId === "string" && body.conversationId.length < 80
       ? body.conversationId
       : crypto.randomUUID();
+  const profile = preferences(body.preferences);
+  const history = conversation(body.conversationHistory, message, profile);
   const projectContext = sanitizeProjectContext(body.projectContext);
-  const modelResult = await generateBrieDraft(message, {
-    env,
-    mode,
-    projectContext,
-    maxTokens,
-    temperature,
-  });
-  const modelReply = modelResult.reply;
-  const forceSearch = shouldSearchFirst(message);
-  const learnedReply = forceSearch ? null : await findLearnedReply(message, env, auth.user.userId);
-  const simpleReply = forceSearch ? null : answerSimpleQuestion(message);
-  const memoryReply = forceSearch ? null : findEnglishReply(message, mode);
-  const webAnswer =
-    forceSearch || (!learnedReply && !simpleReply && !memoryReply)
-      ? await searchAndAnswer(message, env, auth.user.userId, ctx)
-      : null;
+  const personal = personalAnswer(message, history, profile);
+  // Handle private follow-ups before any external lookup. No private context is appended to searches.
+  const forceSearch = !personal && !profile.noWeb && shouldSearchFirst(message);
+  const simpleReply = personal || (!forceSearch && answerSimpleQuestion(message)) || null;
+  const learnedReply = forceSearch || simpleReply ? null : await findLearnedReply(message, env, auth.user.userId);
+  const match = forceSearch || simpleReply || learnedReply ? null : findEnglishReply(message);
+  const memoryReply = match?.reply;
+  const exact = simpleReply || learnedReply?.reply || memoryReply;
+  const publicQuery = !projectContext.chunks.length && message.length < 180 &&
+    /^(?:explain|define|who (?:is|was)|what (?:is|are|was)|tell me about|where is|why (?:is|are)|how (?:does|do))\s/i.test(message) &&
+    !/\b(?:my|mine|our|me (?!about)|password|token|secret|account|key|address|personal|private|i|this|that|it|they|him|her|previous)\b|[@=\n]/i.test(message);
+  const webAnswer = !profile.noWeb && (forceSearch || (!exact && publicQuery))
+    ? await searchAndAnswer(message, env, auth.user.userId, ctx) : null;
   const route = chooseResponseRoute({ message, mode, projectContext, forceSearch });
-  const reply = composeFinalReply({
-    message,
-    mode,
-    route,
-    modelReply,
-    projectContext,
-    webAnswer,
-    learnedReply,
-    simpleReply,
-    memoryReply,
+  const modelResult = exact || webAnswer ? null : await generateBrieDraft(message, {
+    env, mode, projectContext, history, maxTokens, temperature,
   });
+  // Short character-model drafts are unverified. A draft alone is not a factual answer.
+  const modelReply = modelResult?.reply || null;
+  const base = exact || webAnswer?.reply || modelReply || modeReply(message,mode) ||
+    (profile.noWeb ? "I don’t have a confident local answer. Web lookup is off in My rules." : buildEnglishFallback(message, mode));
+  const reply = formatAnswer(base,profile,message);
+  const answerSource = personal ? "context" : simpleReply ? "built_in" : learnedReply ? "knowledge" :
+    memoryReply ? (match.ranked ? "ranked_retrieval" : "retrieval") : webAnswer ? "search" : modelReply ? modelResult.source : "clarification";
 
   await saveConversationTurn(env, ctx, {
     userId: auth.user.userId,
@@ -212,13 +213,15 @@ async function handleChat(request, env, ctx) {
     learned: Boolean(learnedReply),
     model: MODEL_DATA.name,
     fromScratch: true,
-    modelUsed: true,
+    modelUsed: Boolean(modelReply || match?.ranked),
+    answerSource,
+    contextTurns: history.length,
     route,
     conversationId,
     language: "English",
     maxTokens,
     temperature,
-    ...(shouldExposeDebug(env) ? { debug: { modelReply, modelSource: modelResult.source } } : {}),
+    ...(shouldExposeDebug(env) ? { debug: { modelReply, modelSource: modelResult?.source ?? answerSource } } : {}),
   }, 200, request, env);
 }
 
@@ -227,12 +230,13 @@ async function handleChatStream(request, env, ctx) {
   if (!result.ok) {
     return result;
   }
-  const data = await result.clone().json();
+  const data = await result.json();
   const encoder = new TextEncoder();
-  const chunks = splitForStream(data.reply ?? "");
+  const links = data.sources.filter(s=>/^https?:\/\//i.test(s.url||"")).map(s=>s.url);
+  const chunks = splitForStream(data.reply + (links.length ? "\n\nSources\n"+links.join("\n") : ""));
   const stream = new ReadableStream({
     start(controller) {
-      controller.enqueue(encoder.encode(`event: meta\ndata: ${JSON.stringify({ conversationId: data.conversationId })}\n\n`));
+      controller.enqueue(encoder.encode(`event: meta\ndata: ${JSON.stringify({ conversationId: data.conversationId, answerSource: data.answerSource, contextTurns:data.contextTurns })}\n\n`));
       for (const chunk of chunks) {
         controller.enqueue(encoder.encode(`event: token\ndata: ${JSON.stringify({ token: chunk })}\n\n`));
       }
@@ -585,10 +589,6 @@ function answerSimpleQuestion(message) {
     return "Yes. I can talk with you in English. Ask me a simple question, tell me what you are building, or ask me to search for information.";
   }
 
-  if (/\b(hello|hi|hey)\b/.test(query)) {
-    return "Hi. I am BRIE. I can chat in English, answer simple questions, and look up basic information online.";
-  }
-
   if (/\bwho\s+are\s+you\b/.test(query)) {
     return "I am BRIE, a small assistant we are building from scratch. I can use my tiny training data and public web lookup to answer more useful questions.";
   }
@@ -601,94 +601,7 @@ function answerSimpleQuestion(message) {
     return "The internet is a global network of connected computers and servers. It lets people send data, open websites, use apps, stream media, and communicate across the world.";
   }
 
-  const mathReply = answerMathExpression(message);
-  if (mathReply) {
-    return mathReply;
-  }
-
   return null;
-}
-
-function answerMathExpression(message) {
-  const cleaned = String(message)
-    .toLowerCase()
-    .replace(/\bwhat\s+is\b/g, "")
-    .replace(/\bsolve\b/g, "")
-    .replace(/\bplus\b/g, "+")
-    .replace(/\bminus\b/g, "-")
-    .replace(/\btimes\b/g, "*")
-    .replace(/\bmultiplied\s+by\b/g, "*")
-    .replace(/\bdivide(d)?\s+by\b/g, "/")
-    .replace(/[=?]/g, "")
-    .trim();
-
-  if (!/^[\d\s+\-*/().]+$/.test(cleaned) || !/[+\-*/]/.test(cleaned)) {
-    return null;
-  }
-
-  const result = evaluateMath(cleaned);
-  if (result == null) {
-    return null;
-  }
-
-  return `The answer is ${Number.isInteger(result) ? result : result.toFixed(4).replace(/0+$/, "").replace(/\.$/, "")}.`;
-}
-
-function evaluateMath(expression) {
-  const tokens = expression.match(/\d+(?:\.\d+)?|[+\-*/()]/g);
-  if (!tokens) {
-    return null;
-  }
-
-  let position = 0;
-
-  function parseExpression() {
-    let value = parseTerm();
-    while (position < tokens.length && (tokens[position] === "+" || tokens[position] === "-")) {
-      const operator = tokens[position];
-      position += 1;
-      const right = parseTerm();
-      value = operator === "+" ? value + right : value - right;
-    }
-    return value;
-  }
-
-  function parseTerm() {
-    let value = parseFactor();
-    while (position < tokens.length && (tokens[position] === "*" || tokens[position] === "/")) {
-      const operator = tokens[position];
-      position += 1;
-      const right = parseFactor();
-      value = operator === "*" ? value * right : value / right;
-    }
-    return value;
-  }
-
-  function parseFactor() {
-    const token = tokens[position];
-    position += 1;
-
-    if (token === "(") {
-      const value = parseExpression();
-      if (tokens[position] === ")") {
-        position += 1;
-      }
-      return value;
-    }
-
-    if (token === "-") {
-      return -parseFactor();
-    }
-
-    return Number(token);
-  }
-
-  const result = parseExpression();
-  if (position !== tokens.length || !Number.isFinite(result)) {
-    return null;
-  }
-
-  return result;
 }
 
 function shouldSearchFirst(message) {
@@ -745,7 +658,7 @@ async function searchGoogle(query, env) {
   url.searchParams.set("q", query);
   url.searchParams.set("num", "5");
 
-  const data = await fetchJson(url.toString(), { timeoutMs: 3500, retries: 1 });
+  const data = await fetchJson(url.toString(), { timeoutMs: 2400, retries: 0 });
   const items = Array.isArray(data?.items) ? data.items.slice(0, 3) : [];
   if (items.length === 0) {
     return null;
@@ -780,14 +693,14 @@ async function searchWikipedia(query) {
   searchUrl.searchParams.set("format", "json");
   searchUrl.searchParams.set("origin", "*");
 
-  const searchResponse = await fetchJson(searchUrl.toString(), { timeoutMs: 3500, retries: 1 });
+  const searchResponse = await fetchJson(searchUrl.toString(), { timeoutMs: 2400, retries: 0 });
   const firstResult = searchResponse?.query?.search?.[0];
   if (!firstResult?.title) {
     return null;
   }
 
   const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(firstResult.title)}`;
-  const summary = await fetchJson(summaryUrl, { timeoutMs: 3500, retries: 1 });
+  const summary = await fetchJson(summaryUrl, { timeoutMs: 2400, retries: 0 });
   if (!summary?.extract) {
     return null;
   }
@@ -817,7 +730,7 @@ async function searchDuckDuckGo(query) {
   url.searchParams.set("no_html", "1");
   url.searchParams.set("skip_disambig", "1");
 
-  const data = await fetchJson(url.toString(), { timeoutMs: 3500, retries: 1 });
+  const data = await fetchJson(url.toString(), { timeoutMs: 2400, retries: 0 });
   const answer = data?.AbstractText || data?.Answer;
   if (!answer) {
     return null;
@@ -878,28 +791,36 @@ function cleanExtract(value) {
   return `${text.slice(0, 700).replace(/\s+\S*$/, "")}.`;
 }
 
-function findEnglishReply(message, mode) {
-  const query = normalize(message);
-  if (!query) {
-    return null;
+// Exact matches beat guesses. Only break close ties with BRIE's own trained weights.
+// Score the first characters of each candidate conditioned on the user prompt.
+function prefixScore(message, reply) {
+  const size = MODEL_DATA.config.contextSize;
+  const ids = encode(("User: " + message + "\nBRIE: ").slice(-size)).slice(-size);
+  while (ids.length < size) ids.unshift(newlineId);
+  const target = encode(reply.slice(0, 10));
+  let total = 0;
+  for (const id of target) {
+    total += Math.log(Math.max(softmax(forward(ids), 1)[id], 1e-12));
+    ids.shift();
+    ids.push(id);
   }
+  return total / Math.max(target.length, 1);
+}
 
-  let best = null;
-  let bestScore = 0;
-  for (const item of RESPONSE_MEMORY) {
-    const candidate = normalize(item.prompt);
-    const score = similarityScore(query, candidate);
-    if (score > bestScore) {
-      best = item;
-      bestScore = score;
-    }
-  }
-
-  if (best && bestScore >= 0.34) {
-    return best.reply;
-  }
-
-  return modeReply(message, mode);
+const knowledge = RESPONSE_MEMORY.map(item => ({...item, key:normalize(item.prompt)}));
+function findEnglishReply(message) {
+  const query = normalize(message).replace(/^(?:hi|hey|hello)(?: brie)? /, "");
+  if (!query || query.length > 220) return null;
+  const exact = knowledge.find(item => item.key === query);
+  if (exact) return {reply:exact.reply};
+  const candidates = knowledge.map(item => ({item, score:similarityScore(query,item.key)}))
+    .filter(c=>c.score>=0.74).sort((a,b)=>b.score-a.score);
+  if (!candidates.length) return null;
+  const ties = candidates.filter(c=>c.score===candidates[0].score).slice(0,3);
+  if (ties.length === 1) return {reply:ties[0].item.reply};
+  for(const c of ties) c.fit = prefixScore(message,c.item.reply);
+  ties.sort((a,b)=>b.fit-a.fit);
+  return {reply:ties[0].item.reply,ranked:true};
 }
 
 function modeReply(message, mode) {
@@ -930,8 +851,7 @@ function modeReply(message, mode) {
 }
 
 function buildEnglishFallback(message) {
-  const safeMessage = String(message).slice(0, 160);
-  return `I can answer in English, but I could not find a clear result for "${safeMessage}" yet. Try asking it as a simple factual question, for example "what is gravity" or "who is Nelson Mandela".`;
+  return "I don’t have a confident answer yet. Add a specific topic or start with “search” to request a public lookup.";
 }
 
 function similarityScore(query, candidate) {
@@ -939,9 +859,8 @@ function similarityScore(query, candidate) {
     return 1;
   }
 
-  if (candidate.includes(query) || query.includes(candidate)) {
-    return 0.92;
-  }
+  const subject = value => value.replace(/^(?:hi |hey |hello )?(?:please )?(?:can you )?(?:what is |what are |who is |give me a definition of |explain |define |tell me about |teach me )?(?:an? |the )?/, "").trim();
+  if(subject(query).length>1 && subject(query)===subject(candidate)) return 0.97;
 
   const queryTokens = contentTokens(query);
   const candidateTokens = contentTokens(candidate);
@@ -1013,13 +932,33 @@ function shouldExposeDebug(env) {
   return String(env.BRIE_DEBUG_RESPONSES ?? "false").toLowerCase() === "true" && !isProduction(env);
 }
 
-async function readJson(request, allowEmpty = false) {
+async function readJson(request, allowEmpty = false, limit = 0) {
   try {
-    const text = await request.text();
+    let text;
+    if (limit && request.body) {
+      const reader = request.body.getReader();
+      const decoder = new TextDecoder();
+      const chunks = [];
+      let bytes = 0;
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > limit) {
+          await reader.cancel();
+          return { error: "Chat payload too large." };
+        }
+        chunks.push(decoder.decode(value, {stream:true}));
+      }
+      text = chunks.join("") + decoder.decode();
+    } else {
+      text = await request.text();
+    }
     if (!text.trim()) {
       return allowEmpty ? {} : { error: "Request body must be JSON." };
     }
-    return JSON.parse(text);
+    const data = JSON.parse(text);
+    return data && typeof data === "object" && !Array.isArray(data) ? data : {error:"Expected a JSON object."};
   } catch {
     return { error: "Request body is not valid JSON." };
   }
@@ -1193,11 +1132,12 @@ async function saveConversationTurn(env, ctx, turn) {
     )
       .bind(turn.conversationId, turn.userId, turn.userMessage.slice(0, 80), turn.mode, now, now)
       .run();
-    await env.BRIE_DB.prepare(
+    const owned = await env.BRIE_DB.prepare(
       "UPDATE conversations SET updated_at = ?, mode = ? WHERE id = ? AND user_id = ?",
     )
       .bind(now, turn.mode, turn.conversationId, turn.userId)
       .run();
+    if (!owned.meta?.changes) return;
     for (const item of [
       { role: "user", text: turn.userMessage },
       { role: "assistant", text: turn.assistantMessage },
@@ -1265,9 +1205,16 @@ async function generateBrieDraft(message, options) {
   const contextPrefix = options.projectContext?.chunks?.length
     ? `Project context:\n${options.projectContext.chunks.map((chunk) => `${chunk.filePath}:${chunk.startLine}-${chunk.endLine}\n${chunk.content}`).join("\n\n")}\n\n`
     : "";
-  const prompt = `${contextPrefix}Mode: ${options.mode}\nUser: ${message}\nBRIE:`;
-  const raw = generateText(prompt.slice(-MODEL_DATA.config.contextSize * 4), options.maxTokens, options.temperature);
-  return { reply: extractReply(raw), source: "worker_tiny_model" };
+  const historyPrefix = options.history.map(t => (t.role==="user"?"User: ":"BRIE: ")+t.content).join("\n");
+  const prompt = `${contextPrefix}${historyPrefix}\nMode: ${options.mode}\nUser: ${message}\nBRIE:`;
+  // Constrain the very small character model to completing known responses only.
+  // Do not echo hallucinations or send personal information to search providers.
+  const raw = generateText(prompt.slice(-MODEL_DATA.config.contextSize * 4), Math.min(options.maxTokens, 28), options.temperature);
+  const draft = normalize(extractReply(raw));
+  if (draft.length < 16) return null;
+  const key = normalize(message);
+  const supported = knowledge.filter(x => normalize(x.reply).startsWith(draft) && similarityScore(key,x.key) >= 0.6);
+  return supported.length === 1 ? {reply:supported[0].reply,source:"worker_tiny_model"} : null;
 }
 
 async function callModelServer(message, options) {
@@ -1289,6 +1236,7 @@ async function callModelServer(message, options) {
         message,
         mode: options.mode,
         projectContext: options.projectContext,
+        conversationHistory: options.history,
         maxTokens: options.maxTokens,
         temperature: options.temperature,
       }),
@@ -1318,54 +1266,12 @@ function chooseResponseRoute({ message, mode, projectContext, forceSearch }) {
   return "direct";
 }
 
-function composeFinalReply({ message, mode, route, modelReply, projectContext, webAnswer, learnedReply, simpleReply, memoryReply }) {
-  if (learnedReply?.reply) {
-    return learnedReply.reply;
-  }
-  if (simpleReply) {
-    return simpleReply;
-  }
-
-  const modelSentence = usefulModelReply(modelReply) ? modelReply : null;
-  const base =
-    webAnswer?.reply ??
-    memoryReply ??
-    buildEnglishFallback(message, mode);
-
-  if (route === "coding") {
-    const contextLine = projectContext?.chunks?.length
-      ? `I used ${projectContext.chunks.length} relevant project chunk${projectContext.chunks.length === 1 ? "" : "s"} as context.`
-      : "Send code, logs, or indexed project files for a more exact patch.";
-    return [
-      modelSentence ? `BRIE draft: ${modelSentence}` : null,
-      contextLine,
-      base,
-      "I will separate explanations, commands, warnings, and test claims. I will not say tests passed unless they were actually run.",
-    ]
-      .filter(Boolean)
-      .join("\n\n");
-  }
-
-  if (modelSentence && !base.includes(modelSentence)) {
-    return `${modelSentence}\n\n${base}`;
-  }
-  return base;
-}
-
-function usefulModelReply(reply) {
-  const text = String(reply ?? "").trim();
-  if (text.length < 20 || text.length > 700) return false;
-  const letters = text.replace(/[^a-z]/gi, "").length;
-  const spaces = text.split(/\s+/).length;
-  return letters / Math.max(text.length, 1) > 0.55 && spaces >= 4 && !/(.)\1{5,}/.test(text);
-}
-
 function sanitizeProjectContext(value) {
   if (!value || !Array.isArray(value.chunks)) {
     return { chunks: [] };
   }
   return {
-    chunks: value.chunks.slice(0, 8).map((chunk) => ({
+    chunks: value.chunks.filter(c=>c && typeof c==="object").slice(0, 8).map((chunk) => ({
       filePath: normalizeProjectPath(chunk.filePath ?? chunk.path ?? "") ?? "unknown",
       language: detectLanguage(chunk.filePath ?? chunk.path ?? ""),
       startLine: Number(chunk.startLine ?? 1),

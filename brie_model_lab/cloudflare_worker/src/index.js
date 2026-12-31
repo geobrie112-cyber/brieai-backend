@@ -736,7 +736,8 @@ async function dictionaryLookup(q) {
 }
 
 async function searchAndAnswer(query, multi) {
-  const jobs = [searchWikipedia(query),searchDuckDuckGo(query)];
+  const title = /^data granularity$/i.test(query) ? "Granularity" : query[0].toUpperCase()+query.slice(1).replace(/ /g,"_");
+  const jobs = [wikiSummary(title),searchWikipedia(query),searchDuckDuckGo(query)];
   if (/^[a-z]{2,32}$/i.test(query)) jobs.unshift(dictionaryLookup(query));
   const results = await Promise.allSettled(jobs);
   const candidates = [];
@@ -772,14 +773,19 @@ async function searchWikipedia(query) {
     return null;
   }
 
-  const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(firstResult.title)}`;
+  return wikiSummary(firstResult.title);
+}
+
+async function wikiSummary(page) {
+  const summaryUrl = "https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(page);
   const summary = await fetchJson(summaryUrl, { timeoutMs: 2400, retries: 0 });
   if (!summary?.extract) {
     return null;
   }
 
-  const title = summary.title ?? firstResult.title;
-  const sourceUrl = summary.content_urls?.desktop?.page ?? `https://en.wikipedia.org/wiki/${encodeURIComponent(firstResult.title)}`;
+  if (summary.type === "disambiguation") return null;
+  const title = summary.title ?? page;
+  const sourceUrl = summary.content_urls?.desktop?.page ?? `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
   const extract = cleanExtract(summary.extract);
 
   return {

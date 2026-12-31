@@ -77,7 +77,7 @@ async function handleRequest(request, env, ctx) {
         cache: Boolean(env.BRIE_CACHE || env.BRIE_MEMORY),
       },
       search: {
-        google: false, dictionary: true, compactReasoning: 2,
+        google: false, dictionary: true, compactReasoning: 3, catalogs: ["Crossref","Open Library","Hacker News"],
         wikipedia: true,
         duckDuckGo: true,
       },
@@ -185,7 +185,8 @@ async function handleChat(request, env, ctx) {
   const topic = !profile.noWeb && strategy !== "fast" && !projectContext.chunks.length ? publicTopic(q) : "";
   const proof = !forceSearch && strategy !== "notes" && compactProof(q.replace(/^\/reason\s+/i,""),profile.brief && strategy !== "deep");
   const granularity = /^(?:what is|define|explain|what does) (?:data )?granu(?:a)?lity(?: mean)?[?.!]*$/i.test(q);
-  const local = strategy === "notes" ? {reply:readNotes(q,projectContext.chunks),answerSource:"project_extract"} :
+  const analysis = !forceSearch && strategy !== "notes" && analyze(q,profile.brief && strategy !== "deep");
+  const local = analysis ? {reply:analysis,answerSource:"calculation_or_deduction"} : strategy === "notes" ? {reply:readNotes(q,projectContext.chunks),answerSource:"project_extract"} :
     forceSearch ? null : proof ? {reply:proof,answerSource:"verified_inference"} :
     granularity ? {reply:"Data granularity is the level of detail in a dataset. A meter reading every minute gives 1,440 readings per day. A daily total gives just one. The minute readings have finer granularity and can reveal short power spikes that the daily total hides.",answerSource:"built_in"} :
     reasonLocally(q,history,strategy==="deep"?{...profile,steps:true,brief:false}:profile,mode);
@@ -209,7 +210,7 @@ async function handleChat(request, env, ctx) {
   const memoryReply = match?.reply;
   const exact = simpleReply || learnedReply?.reply || memoryReply;
   const publicQuery = /^(?:explain|define|who (?:is|was)|what (?:is|are|was|does)|tell me about|where is|why (?:is|are)|how (?:does|do))\s/i.test(q);
-  const webAnswer = topic && (forceSearch || (!exact && publicQuery))
+  const webAnswer = topic && (forceSearch || (!exact && (publicQuery || strategy==="deep" && /^(?:discuss|describe|compare|summarize) /i.test(q))))
     ? await searchAndAnswer(topic, strategy === "research" || strategy === "deep") : null;
   if (forceSearch && !webAnswer) {
     const reply = profile.noWeb ? "Web lookup is off in My rules." :
@@ -640,6 +641,84 @@ function shouldSearchFirst(message) {
   return /^(search|look up|find|latest|current|today|news)\b/i.test(String(message).trim());
 }
 
+
+// Bounded expression grammar. No eval, implicit units or executable input.
+function analyze(q, brief) {
+  if(q.length>900)return;
+  const fmt=x=>String(+x.toPrecision(10));
+  const explain=(value,why)=>brief?value:value+"\n"+why;
+  const expr=q.toLowerCase().replace(/^(?:calculate|evaluate|what is|solve)\s+/,"").replace(/\?$/,"").replace(/×/g,"*").replace(/÷/g,"/");
+  if(expr.length<=200 && /[0-9]/.test(expr) && /[+*/^()-]/.test(expr)) {
+    const parts=expr.match(/\d+(?:\.\d+)?|[a-z]+|[^\s]/g)||[];
+    let i=0;
+    const take=x=>parts[i]===x && ++i;
+    function parse(min=0){
+      let n;
+      if(take("-"))n=-parse(3);
+      else if(take("+"))n=parse(3);
+      else if(take("(")){n=parse();if(!take(")"))throw Error()}
+      else if(take("pi"))n=Math.PI;
+      else if(["sqrt","abs","sin","cos","tan","log","ln","exp"].includes(parts[i])){
+        const f=parts[i++];if(!take("("))throw Error();
+        const a=parse();if(!take(")"))throw Error();
+        n=Math[f==="log"?"log10":f==="ln"?"log":f](a);
+      }else {if(!/^\d/.test(parts[i]))throw Error();n=+parts[i++]}
+      while(true){
+        const op=parts[i], prec="+-".includes(op)?1:"*/".includes(op)?2:op==="^"?4:0;
+        if(!prec||prec<min)break;
+        i++; const b=parse(prec+(op==="^"?0:1));
+        n=op==="+"?n+b:op==="-"?n-b:op==="*"?n*b:op==="/"?n/b:n**b;
+        if(!Number.isFinite(n))throw RangeError();
+      }
+      return n;
+    }
+    try {const n=parse();if(i===parts.length && Number.isFinite(n))return explain(fmt(n),expr+" = "+fmt(n)+(/sin|cos|tan/.test(expr)?" (radians)":""))}catch{}
+  }
+  const pair=expr.match(/^([+-]?\d{0,5})x\s*([+-])\s*(\d{0,5})y\s*=\s*(-?\d{1,6})\s*[,;]\s*([+-]?\d{0,5})x\s*([+-])\s*(\d{0,5})y\s*=\s*(-?\d{1,6})$/);
+  if(pair){
+    const coef=s=>s===""||s==="+"?1:s==="-"?-1:+s;
+    const a=coef(pair[1]),b=coef(pair[2]+pair[3]),c=+pair[4],d=coef(pair[5]),e=coef(pair[6]+pair[7]),f=+pair[8];
+    const D=a*e-b*d,X=c*e-b*f,Y=a*f-c*d;
+    if(!D)return X||Y||(!a&&!b&&c)||(!d&&!e&&f)?"Inconsistent equations. No solution.":"Dependent equations. There is no unique solution.";
+    return explain("x ≈ "+fmt(X/D)+", y ≈ "+fmt(Y/D),"Determinant = "+D+". By elimination, x = "+X+"/"+D+" and y = "+Y+"/"+D+".");
+  }
+  const units=expr.replace(/\s+/g," ").replace(/,/g,"").trim();
+  const motor=units.match(/^(?:induction )?motor (?:at )?(\d+(?:\.\d+)?)\s*hz (\d+) poles? (\d+(?:\.\d+)?)\s*rpm$/);
+  if(motor){
+    const [,f,p,r]=motor;if(!+f||!+p||p%2)return "Use a positive frequency and a positive even pole count.";
+    const ns=120*f/p,s=(ns-r)/ns;
+    return explain("Synchronous speed "+fmt(ns)+" rpm · Slip "+fmt(100*s)+"% · Rotor frequency "+fmt(Math.abs(s*f))+" Hz","Ns = 120f/P. Slip = (Ns − N)/Ns. Rotor frequency = |slip| × f.");
+  }
+  const rc=units.match(/^rc (\d+(?:\.\d+)?)\s*(k?)(?:ohms?|ω) (\d+(?:\.\d+)?)\s*([unmµ]?)f$/);
+  if(rc){
+    const t=rc[1]*(rc[2]?1000:1)*rc[3]*({"":1,m:.001,u:1e-6,"µ":1e-6,n:1e-9}[rc[4]]);
+    if(!t)return "Use positive resistance and capacitance.";
+    return explain("Time constant "+fmt(t)+" s · Cutoff "+fmt(1/(2*Math.PI*t))+" Hz","For a first-order RC filter, τ = RC and fc = 1/(2πτ).");
+  }
+  const phase=units.match(/^(?:three|3)[ -]phase (\d+(?:\.\d+)?)\s*v (\d+(?:\.\d+)?)\s*a (?:pf )?(\d+(?:\.\d+)?)$/);
+  if(phase){
+    const S=Math.sqrt(3)*phase[1]*phase[2],pf=+phase[3];
+    if(pf>1)return "Power factor must be between 0 and 1.";
+    return explain("Real power "+fmt(S*pf)+" W · Apparent power "+fmt(S)+" VA · Reactive magnitude "+fmt(S*Math.sqrt(1-pf*pf))+" var","Balanced sinusoidal load with line voltage and current. S = √3 VI, P = S × PF, |Q| = √(S² − P²).");
+  }
+  // Transitive class membership. Never assume the converse or a closed world.
+  const clauses=expr.split(/[.;]\s*/).map(t=>t.trim()).filter(Boolean);
+  const goal=clauses.pop()?.match(/^are all ([a-z -]+) ([a-z-]+)$/);
+  if(!goal||!clauses.length||clauses.length>24)return;
+  const edges=[],neg=[];
+  for(const item of clauses){
+    const m=item.match(/^(all|no) ([a-z -]+) are ([a-z -]+)$/);if(!m)return;
+    (m[1]==="all"?edges:neg).push([m[2],m[3]]);
+  }
+  const paths=new Map([[goal[1],[goal[1]]]]);
+  for(const [k,path] of paths)for(const [a,b] of edges)if(k===a&&!paths.has(b))paths.set(b,[...path,b]);
+  const excluded=neg.find(([a,b])=>paths.has(a)&&paths.has(b));
+  if(excluded)return "The premises exclude any member of "+goal[1]+". Check the conflicting classifications.";
+  if(paths.has(goal[2]))return explain("Yes.",paths.get(goal[2]).join(" → "));
+  if(neg.some(([a,b])=>paths.has(a)&&b===goal[2]||paths.has(b)&&a===goal[2]))return "The classes are disjoint according to the premises.";
+  return "Insufficient evidence. The given relationships do not establish that classification.";
+}
+
 // BRIE compact reasoning. Only accept complete grammars, never evaluate user code.
 function compactProof(input, brief) {
   if (!input || input.length > 1400) return;
@@ -735,10 +814,40 @@ async function dictionaryLookup(q) {
     snippet:def.slice(0,220),searchedAt:new Date().toISOString()}]};
 }
 
+
+async function catalog(query,kind) {
+  const term=encodeURIComponent(query);
+  const urls={
+    papers:"https://api.crossref.org/works?rows=3&select=title,DOI,published&query.bibliographic="+term,
+    books:"https://openlibrary.org/search.json?limit=3&fields=key,title,author_name,first_publish_year&q="+term,
+    tech:"https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=4&query="+term
+  };
+  const data=await fetchJson(urls[kind],{timeoutMs:3500});
+  const hits=[];
+  for(const item of data?.message?.items||data?.docs||data?.hits||[]){
+    let title,url,provider,year;
+    if(kind==="papers"&&/^10\.\d{4,9}\//.test(item.DOI)){
+      title=item.title?.[0]; url="https://doi.org/"+encodeURI(item.DOI);provider="Crossref paper";year=item.published?.["date-parts"]?.[0]?.[0];
+    }else if(kind==="books"&&/^\/works\/OL\d+W$/.test(item.key)){
+      title=item.title;url="https://openlibrary.org"+item.key;provider="Open Library book";year=item.first_publish_year;
+    }else if(kind==="tech"&&/^\d+$/.test(item.objectID)){
+      title=item.title;url="https://news.ycombinator.com/item?id="+item.objectID;provider="Hacker News discussion";year=item.created_at?.slice(0,4);
+    }else continue;
+    if(!title)continue;
+    title=String(title).replace(/<[^>]*>/g,"").replace(/[\r\n]/g," ").slice(0,180);
+    hits.push({text:title,title,url,provider,year});
+  }
+  const best=rankPassages(query,hits)[0];
+  if(!best)return null;
+  const {title,url,provider,year}=best;
+  return {reply:"Related reading — "+title+(year?" ("+year+")":""),sources:[{title,url,provider,snippet:title,searchedAt:new Date().toISOString()}]};
+}
+
 async function searchAndAnswer(query, multi) {
   const title = /^data granularity$/i.test(query) ? "Granularity" : query[0].toUpperCase()+query.slice(1).replace(/ /g,"_");
   const jobs = [wikiSummary(title),searchWikipedia(query),searchDuckDuckGo(query)];
   if (/^[a-z]{2,32}$/i.test(query)) jobs.unshift(dictionaryLookup(query));
+  if(multi)for(const k of ["papers","books","tech"])jobs.push(catalog(query,k));
   const results = await Promise.allSettled(jobs);
   // Keep the original query for relevance scoring when broadening a term.
   if (/^data granularity$/i.test(query) && !results.some(r=>r.value?.sources?.length)) {
@@ -757,7 +866,7 @@ async function searchAndAnswer(query, multi) {
     const key=p.reply.toLowerCase().replace(/^.*?: /,"").slice(0,75);
     if(seen.has(key)||seen.has(p.source.url))return false;
     seen.add(key); seen.add(p.source.url); return true;
-  }).slice(0,multi?3:1);
+  }).slice(0,multi?5:1);
   if(!best.length)return null;
   return {reply:best.map(p=>p.source.provider+" — "+p.reply).join("\n\n"),
     sources:best.map(p=>p.source)};

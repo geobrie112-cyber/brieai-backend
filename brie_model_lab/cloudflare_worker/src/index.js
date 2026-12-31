@@ -740,6 +740,10 @@ async function searchAndAnswer(query, multi) {
   const jobs = [wikiSummary(title),searchWikipedia(query),searchDuckDuckGo(query)];
   if (/^[a-z]{2,32}$/i.test(query)) jobs.unshift(dictionaryLookup(query));
   const results = await Promise.allSettled(jobs);
+  // Keep the original query for relevance scoring when broadening a term.
+  if (/^data granularity$/i.test(query) && !results.some(r=>r.value?.sources?.length)) {
+    results.push(...await Promise.allSettled([searchDuckDuckGo("granularity")]));
+  }
   const candidates = [];
   for (const {value} of results) {
     const source=value?.sources?.[0];

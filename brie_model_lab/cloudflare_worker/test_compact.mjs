@@ -44,4 +44,5 @@ assert.equal((await ask("/research data granuality")).sources.length,2);
 assert.equal((await ask("define granularity")).sources[0].provider,"Free Dictionary");
 offline=true;
 assert.equal((await ask("/research motors")).answerSource,"search_unavailable");
-console.log("16 compact chat checks passed");
+for(const [q,re] of [["/deep (2+3)^2",/^25/],["sqrt(81)+2",/^11/],["-2^2",/^-4/],["2x + y = 7, x - y = 2",/3, y ≈ 1/],["motor 50 Hz 4 poles 1440 rpm",/Slip 4%/],["rc 1 kohm 1 uF",/159.154/],["3-phase 400 V 10 A 0.8",/5542/],["All robins are birds. All birds are animals. Are all robins animals?",/^Yes/]])assert.match((await ask(q)).reply,re,q);
+console.log("24 checks passed");

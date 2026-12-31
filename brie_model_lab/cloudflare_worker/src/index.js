@@ -77,7 +77,7 @@ async function handleRequest(request, env, ctx) {
         cache: Boolean(env.BRIE_CACHE || env.BRIE_MEMORY),
       },
       search: {
-        google: Boolean(env.GOOGLE_SEARCH_API_KEY && env.GOOGLE_SEARCH_CX),
+        google: false, dictionary: true, compactReasoning: 2,
         wikipedia: true,
         duckDuckGo: true,
       },
@@ -176,12 +176,24 @@ async function handleChat(request, env, ctx) {
       : crypto.randomUUID();
   const profile = preferences(body.preferences);
   const history = conversation(body.conversationHistory, message, profile);
-  const local=reasonLocally(message,history,profile,mode);
+  const command = message.match(/^\/(fast|deep|research|search|notes)\s+(.+)$/is);
+  const strategy = command?.[1].toLowerCase() || mode.toLowerCase();
+  const q = command?.[2].trim() || message;
+  const projectContext = sanitizeProjectContext(body.projectContext);
+  const explicitWeb = ["search","research"].includes(strategy) || shouldSearchFirst(q);
+  const forceSearch = explicitWeb && strategy !== "fast";
+  const topic = !profile.noWeb && strategy !== "fast" && !projectContext.chunks.length ? publicTopic(q) : "";
+  const proof = !forceSearch && strategy !== "notes" && compactProof(q.replace(/^\/reason\s+/i,""),profile.brief && strategy !== "deep");
+  const granularity = /^(?:what is|define|explain|what does) (?:data )?granu(?:a)?lity(?: mean)?[?.!]*$/i.test(q);
+  const local = strategy === "notes" ? {reply:readNotes(q,projectContext.chunks),answerSource:"project_extract"} :
+    forceSearch ? null : proof ? {reply:proof,answerSource:"verified_inference"} :
+    granularity ? {reply:"Data granularity is the level of detail in a dataset. A meter reading every minute gives 1,440 readings per day. A daily total gives just one. The minute readings have finer granularity and can reveal short power spikes that the daily total hides.",answerSource:"built_in"} :
+    reasonLocally(q,history,strategy==="deep"?{...profile,steps:true,brief:false}:profile,mode);
   if(local)return jsonResponse({
     ...local,model:brain.name,fromScratch:true,modelUsed:local.answerSource.startsWith("local_"),learned:false,sources:[],
     contextTurns:history.length,route:"reason",conversationId,language:"English",maxTokens,temperature,
   },200,request,env);
-  const scoped = scopeAnswer(message, mode, history, profile);
+  const scoped = !forceSearch && scopeAnswer(q, mode, history, profile);
   if (scoped) {
     // Reuse the bounded client transcript without writing the case to the messages table.
     return jsonResponse({
@@ -190,22 +202,24 @@ async function handleChat(request, env, ctx) {
       language: "English", maxTokens, temperature,
     }, 200, request, env);
   }
-  const projectContext = sanitizeProjectContext(body.projectContext);
-  const personal = personalAnswer(message, history, profile);
-  // Handle private follow-ups before any external lookup. No private context is appended to searches.
-  const forceSearch = !personal && !profile.noWeb && shouldSearchFirst(message);
-  const simpleReply = personal || (!forceSearch && answerSimpleQuestion(message)) || null;
-  const learnedReply = forceSearch || simpleReply ? null : await findLearnedReply(message, env, auth.user.userId);
-  const match = forceSearch || simpleReply || learnedReply ? null : findEnglishReply(message);
+  const personal = !forceSearch && personalAnswer(q, history, profile);
+  const simpleReply = personal || (!forceSearch && answerSimpleQuestion(q)) || null;
+  const learnedReply = forceSearch || simpleReply ? null : await findLearnedReply(q, env, auth.user.userId);
+  const match = forceSearch || simpleReply || learnedReply ? null : findEnglishReply(q);
   const memoryReply = match?.reply;
   const exact = simpleReply || learnedReply?.reply || memoryReply;
-  const publicQuery = !projectContext.chunks.length && message.length < 180 &&
-    /^(?:explain|define|who (?:is|was)|what (?:is|are|was)|tell me about|where is|why (?:is|are)|how (?:does|do))\s/i.test(message) &&
-    !/\b(?:my|mine|our|me (?!about)|password|token|secret|account|key|address|personal|private|i|this|that|it|they|him|her|previous)\b|[@=\n]/i.test(message);
-  const webAnswer = !profile.noWeb && (forceSearch || (!exact && publicQuery))
-    ? await searchAndAnswer(message, env, auth.user.userId, ctx) : null;
+  const publicQuery = /^(?:explain|define|who (?:is|was)|what (?:is|are|was|does)|tell me about|where is|why (?:is|are)|how (?:does|do))\s/i.test(q);
+  const webAnswer = topic && (forceSearch || (!exact && publicQuery))
+    ? await searchAndAnswer(topic, strategy === "research" || strategy === "deep") : null;
+  if (forceSearch && !webAnswer) {
+    const reply = profile.noWeb ? "Web lookup is off in My rules." :
+      projectContext.chunks.length ? "Open a chat without project text to research a public topic." :
+      !topic ? "Use a short public topic without personal details or special characters." :
+      "I couldn't verify that topic with the available reference sources. Try a more specific term.";
+    return jsonResponse({reply,sources:[],answerSource:"search_unavailable",model:brain.name,fromScratch:true,modelUsed:false,learned:false,conversationId,route:"search",contextTurns:history.length,language:"English",maxTokens,temperature},200,request,env);
+  }
   const route = chooseResponseRoute({ message, mode, projectContext, forceSearch });
-  const modelResult = exact || webAnswer ? null : await generateBrieDraft(message, {
+  const modelResult = exact || webAnswer ? null : await generateBrieDraft(q, {
     env, mode, projectContext, history, maxTokens, temperature,
   });
   // Short character-model drafts are unverified. A draft alone is not a factual answer.
@@ -216,7 +230,7 @@ async function handleChat(request, env, ctx) {
   const answerSource = personal ? "context" : simpleReply ? "built_in" : learnedReply ? "knowledge" :
     memoryReply ? (match.ranked ? "ranked_retrieval" : "retrieval") : webAnswer ? "search" : modelReply ? modelResult.source : "clarification";
 
-  await saveConversationTurn(env, ctx, {
+  if (!webAnswer && !forceSearch) await saveConversationTurn(env, ctx, {
     userId: auth.user.userId,
     conversationId,
     mode,
@@ -626,81 +640,122 @@ function shouldSearchFirst(message) {
   return /^(search|look up|find|latest|current|today|news)\b/i.test(String(message).trim());
 }
 
-async function searchAndAnswer(message, env, userId, ctx) {
-  const query = buildSearchQuery(message);
-  if (!query || query.length < 2) {
-    return null;
+// BRIE compact reasoning. Only accept complete grammars, never evaluate user code.
+function compactProof(input, brief) {
+  if (!input || input.length > 1400) return;
+  const q = input.trim().replace(/[?.!]$/, "").trim();
+  const show = n => String(+n.toPrecision(11));
+  const result = (value, proof) => brief ? value : value + "\n" + proof;
+  const eq = q.replace(/\s+/g," ").match(/^(?:solve )?([+-]?\d{0,6})x(?:\s*([+-])\s*(\d{1,6}))?\s*=\s*(?:([+-]?\d{0,6})x(?:\s*([+-])\s*(\d{1,6}))?|([+-]?\d{1,6}))$/i);
+  if (eq) {
+    const coef = s => s == null ? 0 : s === "-" ? -1 : s === "+" || !s ? 1 : Number(s);
+    const a = coef(eq[1]), b = Number((eq[2] || "") + (eq[3] || "0"));
+    const c = coef(eq[4]), d = Number(eq[7] || (eq[5] || "") + (eq[6] || "0"));
+    const k = a-c, v = d-b;
+    if (!k) return v ? "No solution. The equation reduces to 0 = "+v+"." : "Every real x works. Both sides are identical.";
+    const x = v/k;
+    if (a*v+b*k !== c*v+d*k) return;
+    return result("x "+(v%k ? "≈ " : "= ")+show(x), "Collect like terms to get "+k+"x = "+v+". Check using x = ("+v+")/("+k+") gives "+show(a*x+b)+" on both sides.");
   }
-
-  const google = await searchGoogle(query, env);
-  if (google) {
-    await logSearch(env, ctx, userId, query, "google", google.sources.length);
-    return google;
+  const pct = q.match(/^(?:what is )?(\d{1,9}(?:\.\d{1,4})?)\s*%\s+of\s+(\d{1,9}(?:\.\d{1,4})?)$/i);
+  if (pct) return result(show(pct[1]*pct[2]/100),pct[1]+" ÷ 100 × "+pct[2]);
+  // Forward chaining with explicit negation. Absence of evidence is unknown.
+  const lines = q.toLowerCase().split(/[.;\n]+/).map(x=>x.trim()).filter(Boolean);
+  const ask = lines.pop()?.match(/^(?:is it true that|can we conclude that|prove|check) (.+)$/);
+  if (!ask || !lines.length || lines.length > 28) return;
+  const norm = s => s.replace(/\s+/g," ").replace(/^not /,"!").replace(/^([a-z]+) is not (.+)$/,"!$1 is $2");
+  const atom = s => /^!?[a-z][a-z0-9 -]{0,58}$/.test(s) && !/\b(?:if|or|and|unless|not|then|maybe)\b/.test(s);
+  const goal = norm(ask[1]);
+  if (!atom(goal)) return;
+  const known = new Set(), rules = [], steps = [];
+  const opposite = s => s.startsWith("!") ? s.slice(1) : "!"+s;
+  const label = s => s.replace(/^!/,"not ");
+  for (const line of lines) {
+    const rule = line.match(/^if (.+?),? then (.+)$/);
+    if (!rule) {
+      const fact = norm(line);
+      if (!atom(fact)) return;
+      known.add(fact);
+    } else {
+      const needs = rule[1].split(" and ").map(norm), gives = norm(rule[2]);
+      if (!needs.every(atom) || !atom(gives)) return;
+      rules.push({needs,gives});
+    }
   }
-
-  const wiki = await searchWikipedia(query);
-  if (wiki) {
-    await logSearch(env, ctx, userId, query, "wikipedia", wiki.sources.length);
-    return wiki;
-  }
-
-  const duck = await searchDuckDuckGo(query);
-  if (duck) {
-    await logSearch(env, ctx, userId, query, "duckduckgo", duck.sources.length);
-    return duck;
-  }
-
-  await logSearch(env, ctx, userId, query, "none", 0);
-  return null;
+  let changed;
+  do {
+    changed = false;
+    for (const {needs,gives} of rules) {
+      if (!known.has(gives) && needs.every(s=>known.has(s))) {
+        known.add(gives);
+        steps.push(needs.map(label).join(" + ")+" → "+label(gives));
+        changed = true;
+      }
+    }
+  } while (changed);
+  for (const s of known) if (known.has(opposite(s))) return "Contradiction. The premises support both “"+label(s)+"” and “"+label(opposite(s))+"”.";
+  const outcome = known.has(goal) ? "Yes." : known.has(opposite(goal)) ? "No." : "Insufficient evidence to decide.";
+  return result(outcome,steps.join("\n") || "Checked the stated facts and rules.");
 }
 
-function buildSearchQuery(message) {
-  let query = String(message)
-    .trim()
-    .replace(/^(search|look up|find|latest|current|today|news)\s+/i, "")
-    .trim()
-    .replace(/^(tell me about|what is|who is|explain)\s+/i, "")
-    .replace(/[?!.]+$/g, "");
-
-  return query.slice(0, 120);
+function rankPassages(query, passages) {
+  const words = s => s.toLowerCase().match(/[\p{L}\d]+/gu) || [];
+  const keys = [...new Set(words(query).filter(w=>! /^(a|an|in|on|is|are|the|of|for|to|and|what|does|how|why|from|explain|define|mean)$/.test(w)))];
+  if (!keys.length) return [];
+  return passages.map(p=>{
+    const set = new Set(words(p.text));
+    const hits = keys.filter(w=>set.has(w)).length;
+    return {...p,score:hits/keys.length};
+  }).filter(p=>p.score>=0.5).sort((a,b)=>b.score-a.score);
 }
 
-async function searchGoogle(query, env) {
-  if (!env.GOOGLE_SEARCH_API_KEY || !env.GOOGLE_SEARCH_CX) {
-    return null;
+function readNotes(topic, chunks) {
+  const passages = chunks.flatMap(c=>c.content.split(/(?<=[.!?])\s+|\n+/).filter(t=>t.trim()).slice(0,60)
+    .map(text=>({text:text.slice(0,440),file:c.filePath})));
+  const best = rankPassages(topic,passages).slice(0,3);
+  return best.map(p=>p.file+" — "+p.text).join("\n\n") || "No matching passage in the attached project text.";
+}
+
+function publicTopic(message) {
+  const q = message.replace(/^(?:\/?research|\/?search|look up|find)\s+(?:for\s+)?/i,"")
+    .replace(/^(?:tell me about|define|explain|what (?:is|are|was)|who (?:is|was)|where is|meaning of|what does)\s+/i,"")
+    .replace(/(?: mean)?[?!.]*$/i,"").trim().replace(/\bgranuality\b/ig,"granularity");
+  if (q.length<2 || q.length>120 || !/^[\p{L}\p{N} '’()-]+$/u.test(q) ||
+      /\b(?:my|mine|our|us|me|your|you|his|her|him|i|this|that|it|they|previous|private|personal|password|token|secret|account|key|address|pin|phone|email|session|passport|card|login|bank|medical)\b|\d{5}|[\w-]{30}/i.test(q)) return "";
+  return q;
+}
+
+async function dictionaryLookup(q) {
+  const url = "https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(q);
+  const data = await fetchJson(url,{timeoutMs:2600});
+  const meaning=data?.[0]?.meanings?.[0];
+  const def=meaning?.definitions?.[0]?.definition;
+  if(typeof def!=="string")return null;
+  return {reply:cleanExtract(def),sources:[{provider:"Free Dictionary",title:q,url,
+    snippet:def.slice(0,220),searchedAt:new Date().toISOString()}]};
+}
+
+async function searchAndAnswer(query, multi) {
+  const jobs = [searchWikipedia(query),searchDuckDuckGo(query)];
+  if (/^[a-z]{2,32}$/i.test(query)) jobs.unshift(dictionaryLookup(query));
+  const results = await Promise.allSettled(jobs);
+  const candidates = [];
+  for (const {value} of results) {
+    const source=value?.sources?.[0];
+    if (!source || !/^https:\/\/[a-z0-9.-]+\//i.test(source.url)) continue;
+    const reply = value.reply.replace(/[<>]/g,"").replace(/\s+/g," ").trim();
+    if (!reply || /may refer to[: ]/i.test(reply)) continue;
+    candidates.push({source,reply,text:source.title+" "+reply});
   }
-
-  const url = new URL("https://customsearch.googleapis.com/customsearch/v1");
-  url.searchParams.set("key", env.GOOGLE_SEARCH_API_KEY);
-  url.searchParams.set("cx", env.GOOGLE_SEARCH_CX);
-  url.searchParams.set("q", query);
-  url.searchParams.set("num", "5");
-
-  const data = await fetchJson(url.toString(), { timeoutMs: 2400, retries: 0 });
-  const items = Array.isArray(data?.items) ? data.items.slice(0, 3) : [];
-  if (items.length === 0) {
-    return null;
-  }
-
-  const answerText = items
-    .map((item) => item.snippet)
-    .filter(Boolean)
-    .join(" ");
-
-  if (!answerText) {
-    return null;
-  }
-
-  return {
-    reply: cleanExtract(`I searched Google and found this: ${answerText}`),
-    sources: items.map((item) => ({
-      title: item.title ?? "Google result",
-      url: item.link ?? "",
-      provider: "Google",
-      snippet: item.snippet ?? "",
-      searchedAt: new Date().toISOString(),
-    })),
-  };
+  const seen = new Set();
+  const best = rankPassages(query,candidates).filter(p=>{
+    const key=p.reply.toLowerCase().replace(/^.*?: /,"").slice(0,75);
+    if(seen.has(key)||seen.has(p.source.url))return false;
+    seen.add(key); seen.add(p.source.url); return true;
+  }).slice(0,multi?3:1);
+  if(!best.length)return null;
+  return {reply:best.map(p=>p.source.provider+" — "+p.reply).join("\n\n"),
+    sources:best.map(p=>p.source)};
 }
 
 async function searchWikipedia(query) {
@@ -787,7 +842,7 @@ async function fetchJson(url, options = {}) {
         return null;
       }
 
-      return response.json();
+      return await response.json();
     } catch (error) {
       if (attempt >= retries) {
         logError("fetch_json_failed", error);
@@ -1186,18 +1241,6 @@ async function auditLog(env, ctx, userId, action, metadata = {}) {
     "INSERT INTO audit_logs (id, user_id, action, metadata_json, created_at) VALUES (?, ?, ?, ?, ?)",
   )
     .bind(crypto.randomUUID(), userId, action, JSON.stringify(metadata).slice(0, 2000), new Date().toISOString())
-    .run();
-  ctx?.waitUntil ? ctx.waitUntil(work) : await work;
-}
-
-async function logSearch(env, ctx, userId, query, provider, resultCount) {
-  if (!env.BRIE_DB) {
-    return;
-  }
-  const work = env.BRIE_DB.prepare(
-    "INSERT INTO search_logs (id, user_id, query, provider, result_count, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-  )
-    .bind(crypto.randomUUID(), userId, query, provider, resultCount, new Date().toISOString())
     .run();
   ctx?.waitUntil ? ctx.waitUntil(work) : await work;
 }
